@@ -111,9 +111,23 @@ resource "aws_instance" "db" {
   vpc_security_group_ids = [aws_security_group.db.id]
   iam_instance_profile   = var.instance_profile
 
-  user_data = templatefile("${path.module}/userdata/db.sh.tftpl", {
-    common = local.common_script
-  })
+  # Compressed: the script carries the SQL and the ops scripts (user data limit is 16 KB).
+  user_data_base64 = base64gzip(templatefile("${path.module}/userdata/db.sh.tftpl", {
+    common              = local.common_script
+    region              = var.region
+    vpc_cidr            = var.vpc_cidr
+    db_secret_id        = aws_secretsmanager_secret.db.name
+    backup_bucket       = module.backups_bucket.name
+    password_min_length = var.password_min_length
+    credcheck_version   = "v6.0"
+    clickhouse_version  = "25.3"
+    schema_sql          = file("${path.module}/../db/schema.sql")
+    roles_sql           = file("${path.module}/../db/roles.sql")
+    ops_scripts = {
+      for name in ["apply-db-passwords.sh", "backup.sh", "restore.sh", "healthcheck.sh"] :
+      name => file("${path.module}/../ops/${name}")
+    }
+  }))
   user_data_replace_on_change = true
 
   metadata_options {
