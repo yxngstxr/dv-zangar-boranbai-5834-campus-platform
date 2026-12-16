@@ -27,3 +27,25 @@ variable "backup_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "k3s_version" {
+  description = "Pinned k3s release for server and agent."
+  type        = string
+  default     = "v1.37.3+k3s1"
+}
+
+variable "instance_types" {
+  description = "VM sizes. ClickHouse and the monitoring stack need 4 GB."
+  type        = map(string)
+  default = {
+    server = "t3.medium"
+    agent  = "t3.small"
+    db     = "t3.medium"
+  }
+}
+
+variable "instance_profile" {
+  description = "The Learner Lab does not allow creating roles; it provides this profile."
+  type        = string
+  default     = "LabInstanceProfile"
+}

@@ -40,3 +40,22 @@ output "secret_names" {
   description = "Secrets Manager entries"
   value       = [aws_secretsmanager_secret.db.name, aws_secretsmanager_secret.app.name]
 }
+
+output "app_url" {
+  description = "Public address of the ingress"
+  value       = "http://${aws_eip.server.public_ip}"
+}
+
+output "instances" {
+  description = "VM ids, used with SSM"
+  value = {
+    server = aws_instance.server.id
+    agent  = aws_instance.agent.id
+    db     = aws_instance.db.id
+  }
+}
+
+output "db_private_ip" {
+  description = "Database address inside the VPC"
+  value       = aws_instance.db.private_ip
+}

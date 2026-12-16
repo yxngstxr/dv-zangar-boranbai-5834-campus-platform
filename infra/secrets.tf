@@ -12,3 +12,10 @@ resource "aws_secretsmanager_secret" "app" {
   description             = "Application secrets (SECRET_KEY)"
   recovery_window_in_days = 0
 }
+
+# Written by the k3s server at first boot; the agent reads it to join.
+resource "aws_secretsmanager_secret" "k3s_token" {
+  name                    = "${var.prefix}/k3s-token"
+  description             = "k3s cluster join token"
+  recovery_window_in_days = 0
+}
