@@ -1,21 +1,14 @@
-# campus-app — final project template
+# Library books — dv-zangar-boranbai-5834
 
-> **CSS4003 DevOps 2 — Final Project template (Narxoz University).** Click **“Use this template”** to create your own public repo.
-> Assignment: [final-project.pdf](https://weeebdev-edu.github.io/css4003/pdfs/final-project.pdf) · Rubric: [final-project-rubric.pdf](https://weeebdev-edu.github.io/css4003/pdfs/final-project-rubric.pdf) · Report template: [final-project-report-template.pdf](https://weeebdev-edu.github.io/css4003/pdfs/final-project-report-template.pdf) · Free tier guide: [free-tier-guide.pdf](https://weeebdev-edu.github.io/css4003/pdfs/free-tier-guide.pdf)
+CSS4003 DevOps 2 final project by Zangar Boranbai (s23067958): a library catalogue
+service (FastAPI) and the platform that runs it in production on AWS.
+Built from the [course template](https://github.com/weeebdev-edu/css4003-final-project).
 
-
-A small, production-shaped web service that you **deploy and operate** for your
-final project. The app is done for you, already observable and configurable.
-Your job is everything around it: infrastructure, containers, orchestration,
-CI/CD, secrets, monitoring, logging, security and the database.
-
-Click **Use this template** to create your own repository (public, so it works
-as a portfolio). Read your course's final-project assignment for the exact
-requirements and your personal variant.
+Each item is a book: `title`, `author`, `description`, and an optional attachment.
 
 ## What the app does
 
-- Stores **items** (title, description) in a relational database:
+- Stores **items** (title, author, description) in a relational database:
   **PostgreSQL** or **MySQL**.
 - Stores **attachments** in object storage: a local folder, **Amazon S3** or
   **Google Cloud Storage**.

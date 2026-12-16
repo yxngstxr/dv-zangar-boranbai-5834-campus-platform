@@ -27,6 +27,7 @@ HOSTNAME = socket.gethostname()
 
 class ItemIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
+    author: str = Field(default="", max_length=200)
     description: str = Field(default="", max_length=5000)
 
 
@@ -44,6 +45,7 @@ def to_out(item: Item) -> ItemOut:
     return ItemOut(
         id=item.id,
         title=item.title,
+        author=item.author,
         description=item.description,
         created_at=item.created_at.isoformat(),
         attachment_name=item.attachment_name,
@@ -151,7 +153,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/items", response_model=ItemOut, status_code=201)
     def create_item(body: ItemIn):
         with db.session() as s:
-            item = Item(title=body.title, description=body.description)
+            item = Item(title=body.title, author=body.author, description=body.description)
             s.add(item)
             s.commit()
             app.state.analytics.record("create", item.id)
@@ -172,7 +174,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def update_item(item_id: int, body: ItemIn):
         with db.session() as s:
             item = get_or_404(s, item_id)
-            item.title, item.description = body.title, body.description
+            item.title, item.author, item.description = body.title, body.author, body.description
             s.commit()
             app.state.analytics.record("update", item.id)
             return to_out(item)
