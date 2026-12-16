@@ -49,3 +49,9 @@ variable "instance_profile" {
   type        = string
   default     = "LabInstanceProfile"
 }
+
+variable "password_min_length" {
+  description = "Variant password_min_length, enforced by the database."
+  type        = number
+  default     = 13
+}

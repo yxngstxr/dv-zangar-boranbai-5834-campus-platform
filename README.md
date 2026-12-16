@@ -122,3 +122,18 @@ course and variant:
 
 Keep the app code mostly as it is: you're graded on how you build, ship, secure
 and run it, not on new features.
+
+## Database operations
+
+PostgreSQL 17 and ClickHouse run on a private VM. Roles: `admin` (DDL), `app_rw` (DML,
+used by the application), `app_ro` (SELECT only).
+
+```bash
+bash ops/init-secrets.sh                                  # once, before terraform apply
+bash ops/ssm-run.sh db '@ops/check-roles.sh'        # least privilege + password policy
+bash ops/ssm-run.sh db '@ops/restore-drill.sh'      # backup, drop, restore
+bash ops/ssm-run.sh db '/opt/ops/healthcheck.sh'
+bash ops/ssm-run.sh db '/opt/ops/restore.sh postgres latest'
+```
+
+Backups run daily at 04:06 UTC (`6 4 * * *`) and expire after 30 days.

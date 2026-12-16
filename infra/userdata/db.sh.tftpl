@@ -1,9 +1,160 @@
 #!/bin/bash
-# Database VM. PostgreSQL and ClickHouse are added to this script in the next step.
+# Database VM: PostgreSQL 17 (with the credcheck password policy), ClickHouse,
+# metric exporters and the scheduled backup. No secrets in this file.
 set -euo pipefail
 exec > >(tee -a /var/log/bootstrap.log) 2>&1
 echo "bootstrap start $(date -Is)"
 
 ${common}
+
+cat > /etc/platform.env <<'ENV'
+REGION=${region}
+DB_SECRET_ID=${db_secret_id}
+BACKUP_BUCKET=${backup_bucket}
+ENV
+. /etc/platform.env
+
+mkdir -p /opt/ops /opt/platform /var/lib/platform
+%{ for name, content in ops_scripts ~}
+cat > /opt/ops/${name} <<'PLATFORMFILE'
+${content}
+PLATFORMFILE
+chmod 0755 /opt/ops/${name}
+%{ endfor ~}
+cat > /opt/platform/schema.sql <<'PLATFORMFILE'
+${schema_sql}
+PLATFORMFILE
+cat > /opt/platform/roles.sql <<'PLATFORMFILE'
+${roles_sql}
+PLATFORMFILE
+
+# ---- PostgreSQL ----
+dnf -y install postgresql17 postgresql17-server postgresql17-contrib postgresql17-server-devel \
+  gcc make git redhat-rpm-config openssl-devel
+/usr/bin/postgresql-setup --initdb
+
+# credcheck rejects weak passwords inside the database (variant: 13+ characters, symbol).
+git clone --quiet --depth 1 --branch ${credcheck_version} https://github.com/HexaCluster/credcheck /tmp/credcheck
+make -C /tmp/credcheck with_llvm=no
+make -C /tmp/credcheck with_llvm=no install
+
+cat >> /var/lib/pgsql/data/postgresql.conf <<'CONF'
+listen_addresses = '*'
+password_encryption = 'scram-sha-256'
+shared_preload_libraries = 'credcheck'
+credcheck.password_min_length = ${password_min_length}
+credcheck.password_min_special = 1
+credcheck.password_min_upper = 1
+credcheck.password_min_lower = 1
+credcheck.password_min_digit = 1
+CONF
+cat > /var/lib/pgsql/data/pg_hba.conf <<'HBA'
+local all all                          peer
+host  campus admin,app_rw,app_ro ${vpc_cidr} scram-sha-256
+HBA
+systemctl enable --now postgresql
+runuser -u postgres -- createdb campus
+runuser -u postgres -- psql -q -v ON_ERROR_STOP=1 -d campus -c 'CREATE EXTENSION credcheck'
+
+# The passwords are written by ops/init-secrets.sh; wait for them on a fresh apply.
+for i in $(seq 1 90); do
+  secret=$(aws secretsmanager get-secret-value --region "$REGION" --secret-id "$DB_SECRET_ID" \
+    --query SecretString --output text 2>/dev/null) && break
+  echo "waiting for $DB_SECRET_ID ($i)"
+  sleep 10
+done
+/opt/ops/apply-db-passwords.sh
+(echo 'SET ROLE admin;'; cat /opt/platform/schema.sql) |
+  runuser -u postgres -- psql -q -v ON_ERROR_STOP=1 -d campus
+
+# ---- ClickHouse (analytics events) ----
+curl -fsSL -o /etc/yum.repos.d/clickhouse.repo https://packages.clickhouse.com/rpm/clickhouse.repo
+dnf -y install 'clickhouse-common-static-${clickhouse_version}*' 'clickhouse-server-${clickhouse_version}*' 'clickhouse-client-${clickhouse_version}*'
+CH_HASH=$(jq -j .clickhouse_password <<<"$secret" | sha256sum | cut -d' ' -f1)
+cat > /etc/clickhouse-server/config.d/platform.xml <<'XML'
+<clickhouse>
+    <listen_host>0.0.0.0</listen_host>
+    <max_server_memory_usage_to_ram_ratio>0.5</max_server_memory_usage_to_ram_ratio>
+</clickhouse>
+XML
+cat > /etc/clickhouse-server/users.d/platform.xml <<XML
+<clickhouse>
+    <users>
+        <default>
+            <networks replace="replace"><ip>127.0.0.1</ip><ip>::1</ip></networks>
+        </default>
+        <analytics>
+            <password_sha256_hex>$CH_HASH</password_sha256_hex>
+            <networks><ip>${vpc_cidr}</ip></networks>
+            <profile>default</profile>
+            <quota>default</quota>
+            <grants>
+                <query>GRANT CREATE TABLE, INSERT, SELECT ON campus.*</query>
+            </grants>
+        </analytics>
+    </users>
+</clickhouse>
+XML
+chown clickhouse:clickhouse /etc/clickhouse-server/users.d/platform.xml
+chmod 0640 /etc/clickhouse-server/users.d/platform.xml
+systemctl enable --now clickhouse-server
+for i in $(seq 1 30); do clickhouse-client --query 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
+clickhouse-client --query 'CREATE DATABASE IF NOT EXISTS campus'
+clickhouse-client --query "CREATE TABLE IF NOT EXISTS campus.events (ts DateTime64(3, 'UTC'), action LowCardinality(String), item_id UInt64, owner String) ENGINE = MergeTree ORDER BY (ts, action)"
+
+# ---- metric exporters (scraped by Prometheus) ----
+install_exporter() {
+  local name=$1 url=$2 user=$3 extra=$4
+  curl -fsSL "$url" | tar -xz -C /tmp
+  install -m 0755 /tmp/$name-*/$name /usr/local/bin/$name
+  id "$user" >/dev/null 2>&1 || useradd --system --no-create-home --shell /sbin/nologin "$user"
+  cat > /etc/systemd/system/$name.service <<UNIT
+[Unit]
+Description=$name
+After=network-online.target postgresql.service
+
+[Service]
+User=$user
+$extra
+ExecStart=/usr/local/bin/$name
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+  systemctl daemon-reload
+  systemctl enable --now $name
+}
+install_exporter node_exporter \
+  https://github.com/prometheus/node_exporter/releases/download/v1.13.1/node_exporter-1.13.1.linux-amd64.tar.gz \
+  node_exporter ""
+install_exporter postgres_exporter \
+  https://github.com/prometheus-community/postgres_exporter/releases/download/v0.21.1/postgres_exporter-0.21.1.linux-amd64.tar.gz \
+  postgres_exporter 'Environment="DATA_SOURCE_NAME=user=postgres_exporter host=/var/run/postgresql dbname=campus sslmode=disable"'
+
+# ---- scheduled backup: cron "6 4 * * *" = every day at 04:06 UTC ----
+cat > /etc/systemd/system/platform-backup.service <<'UNIT'
+[Unit]
+Description=Back up PostgreSQL and ClickHouse to S3
+After=postgresql.service clickhouse-server.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/ops/backup.sh
+UNIT
+cat > /etc/systemd/system/platform-backup.timer <<'UNIT'
+[Unit]
+Description=Daily backup at 04:06 UTC
+
+[Timer]
+OnCalendar=*-*-* 04:06:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now platform-backup.timer
+systemctl start platform-backup.service # the first backup right away
 
 echo "bootstrap done $(date -Is)"
