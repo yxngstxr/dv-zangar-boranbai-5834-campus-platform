@@ -130,8 +130,8 @@ used by the application), `app_ro` (SELECT only).
 
 ```bash
 bash ops/init-secrets.sh                                  # once, before terraform apply
-bash ops/ssm-run.sh db '@ops/check-roles.sh'        # least privilege + password policy
-bash ops/ssm-run.sh db '@ops/restore-drill.sh'      # backup, drop, restore
+bash ops/ssm-run.sh db 'file:ops/check-roles.sh'        # least privilege + password policy
+bash ops/ssm-run.sh db 'file:ops/restore-drill.sh'      # backup, drop, restore
 bash ops/ssm-run.sh db '/opt/ops/healthcheck.sh'
 bash ops/ssm-run.sh db '/opt/ops/restore.sh postgres latest'
 ```

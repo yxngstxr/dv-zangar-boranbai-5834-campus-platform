@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Restore test: add books, back up, drop the table, restore, show the data again.
-#   ops/ssm-run.sh db '@ops/restore-drill.sh'
+#   ops/ssm-run.sh db 'file:ops/restore-drill.sh'
 set -euo pipefail
 
 sql() { runuser -u postgres -- psql -d campus -v ON_ERROR_STOP=1 -c "$1"; }

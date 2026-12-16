@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prove least privilege and the password policy. Run from the laptop:
-#   ops/ssm-run.sh db '@ops/check-roles.sh'
+#   ops/ssm-run.sh db 'file:ops/check-roles.sh'
 # Exits 1 if anything that must be refused succeeds.
 set -euo pipefail
 . /etc/platform.env
