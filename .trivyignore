@@ -1,0 +1,6 @@
+# Accepted findings. Each line needs a reason.
+
+# The public subnet hosts the single k3s server that serves HTTP and acts as NAT for
+# the private subnet; without a public IP the platform would need a paid load balancer
+# and NAT Gateway. Only port 80 is open to the internet (infra/security.tf).
+AVD-AWS-0164

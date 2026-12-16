@@ -65,10 +65,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Trivy misconfiguration scan (Dockerfile, and later Terraform and k8s)
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - name: terraform fmt and validate
+        run: |
+          terraform fmt -check -recursive -diff infra
+          terraform -chdir=infra init -backend=false -input=false
+          terraform -chdir=infra validate
+      - name: Trivy misconfiguration scan (Dockerfile, Terraform, later k8s)
+        # HIGH/CRITICAL fail the job; accepted findings are listed with reasons in .trivyignore
         run: |
           docker run --rm -v "$PWD:/src" -w /src "$TRIVY_IMAGE" config \
-            --severity HIGH,CRITICAL --exit-code 1 .
+            --severity HIGH,CRITICAL --exit-code 1 --skip-dirs "**/.terraform" --ignorefile .trivyignore .
 
   image-scan:
     runs-on: ubuntu-latest
