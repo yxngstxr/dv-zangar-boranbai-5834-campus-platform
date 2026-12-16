@@ -1,0 +1,23 @@
+#!/bin/bash
+# k3s agent in the private subnet. Joins the server at first boot.
+set -euo pipefail
+exec > >(tee -a /var/log/bootstrap.log) 2>&1
+echo "bootstrap start $(date -Is)"
+REGION="${region}"
+K3S_SECRET_ID="${k3s_secret_id}"
+
+${common}
+${k3s_node}
+
+for i in $(seq 1 90); do
+  K3S_TOKEN=$(get_k3s_token || true)
+  if [ -n "$K3S_TOKEN" ] && curl -sk -o /dev/null -m 5 "https://${server_ip}:6443/ping"; then break; fi
+  echo "waiting for the k3s server ($i)"
+  sleep 10
+done
+export K3S_TOKEN
+
+curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="${k3s_version}" K3S_URL="https://${server_ip}:6443" sh -s - agent \
+  --node-ip "$NODE_IP"
+
+echo "bootstrap done $(date -Is)"

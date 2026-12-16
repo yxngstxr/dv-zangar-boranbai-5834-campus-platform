@@ -6,6 +6,7 @@
 | `security.tf` | security groups of the server, agent and database VMs |
 | `storage.tf` | backup bucket (30-day expiry), attachment bucket, ECR repository |
 | `secrets.tf` | empty Secrets Manager entries |
+| `compute.tf`, `userdata/` | k3s server (public, also NAT), k3s agent and database VM (private) |
 | `modules/lab_bucket` | an S3 bucket with the lab workaround (ADR 0001) |
 
 ```bash
@@ -17,3 +18,5 @@ terraform -chdir=infra destroy
 ```
 
 The state bucket is created outside Terraform and survives `destroy`.
+
+No SSH anywhere; run commands with `ops/ssm-run.sh <server|agent|db> '<command>'`.
