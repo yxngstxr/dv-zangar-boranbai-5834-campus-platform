@@ -11,7 +11,8 @@ usage() {
 case "$1" in server) name=k3s-server ;; agent) name=k3s-agent ;; db) name=db ;; *) usage ;; esac
 shift
 
-export AWS_DEFAULT_REGION=us-east-1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1
+# The AWS CLI needs AWS_CLI_OUTPUT_ENCODING to print non-ASCII output on a Windows console.
+export AWS_DEFAULT_REGION=us-east-1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1 AWS_CLI_OUTPUT_ENCODING=UTF-8
 id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=dv-zangar-boranbai-5834-$name" \
   Name=instance-state-name,Values=running --query 'Reservations[].Instances[].InstanceId' --output text | tr -d '\r')
 [ -n "$id" ] || { echo "no running VM named $name" >&2; exit 1; }
