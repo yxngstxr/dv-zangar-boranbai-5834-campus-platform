@@ -86,3 +86,17 @@ def test_secrets_from_files(tmp_path, monkeypatch):
     assert s.secret_key == GOOD_KEY
     assert s.db_url == "postgresql+psycopg://app_rw:p%40ss%2Fword@db:5432/campus"
     assert s.db_engine == "postgresql"
+
+
+def test_book_has_author(client):
+    book = client.post("/api/items", json={"title": "Abai Zholy", "author": "Mukhtar Auezov"}).json()
+    assert client.get(f"/api/items/{book['id']}").json()["author"] == "Mukhtar Auezov"
+
+
+def test_password_policy_follows_variant(client):
+    r = client.post("/api/admin/check-password", json={"password": "Str0ng!Pass1"}).json()
+    assert r["min_length"] == 13
+    assert r["rules"]["min_length"] is False
+    r = client.post("/api/admin/check-password", json={"password": "Str0ngPassword1"}).json()
+    assert r["rules"]["has_symbol"] is False
+    assert r["ok"] is False
