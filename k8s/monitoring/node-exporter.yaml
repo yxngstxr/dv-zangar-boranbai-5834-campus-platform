@@ -1,0 +1,41 @@
+# CPU, memory and disk metrics of every k3s node (the database VM runs its own copy).
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-exporter
+  namespace: monitoring
+spec:
+  selector:
+    matchLabels: {app: node-exporter}
+  template:
+    metadata:
+      labels: {app: node-exporter}
+    spec:
+      hostNetwork: true # it reports the node, and Prometheus reaches it on the node's address
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: node-exporter
+          image: quay.io/prometheus/node-exporter:v1.13.1
+          args:
+            - --path.rootfs=/host
+            - --web.listen-address=:9100
+            - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/(kubelet|rancher|containers|docker).*)($|/)
+          ports:
+            - {name: metrics, containerPort: 9100}
+          resources:
+            requests: {cpu: 10m, memory: 24Mi}
+            limits: {memory: 96Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: root, mountPath: /host, readOnly: true, mountPropagation: HostToContainer}
+      tolerations:
+        - operator: Exists
+      volumes:
+        - name: root
+          hostPath: {path: /}
