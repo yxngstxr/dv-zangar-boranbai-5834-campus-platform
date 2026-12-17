@@ -1,0 +1,42 @@
+# Release: pushing a tag v*.*.* builds the image (SHA tag + semver tag) and deploys it to
+# "prod". The GitHub Environment "prod" requires a reviewer to approve before the deploy.
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: [self-hosted, lab-server]
+    outputs:
+      sha: ${{ steps.ids.outputs.sha }}
+      version: ${{ steps.ids.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          echo "sha=${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - name: Build and push (git SHA tag and semver tag)
+        run: bash ops/push-image.sh "${{ steps.ids.outputs.sha }}" "${{ steps.ids.outputs.version }}"
+
+  deploy-prod:
+    needs: build
+    runs-on: [self-hosted, lab-server]
+    environment: prod # waits here until the reviewer approves
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        run: bash ops/deploy.sh "${{ needs.build.outputs.sha }}" "${{ needs.build.outputs.version }}"
+      - name: Smoke test
+        run: bash ops/smoke-test.sh "${{ needs.build.outputs.sha }}"
+      - name: Roll back if the new version is not healthy
+        if: failure()
+        run: bash ops/rollback.sh

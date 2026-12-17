@@ -152,3 +152,18 @@ bash ops/ssm-run.sh server 'file:ops/hpa-drill.sh'        # autoscaling under lo
 bash ops/ssm-run.sh server 'file:ops/node-drill.sh'       # drain a node
 bash ops/ssm-run.sh server 'file:ops/rollout-drill.sh'    # rolling update + rollback under load
 ```
+
+## CI/CD
+
+| Workflow | Starts on | Does |
+|---|---|---|
+| `ci` | pull request, push to `main` | lint, tests, password policy, gitleaks, pip-audit, Trivy, Terraform checks |
+| `deploy` | push to `main` | build, push to ECR (SHA tag), deploy, smoke test, roll back on failure |
+| `release` | tag `v*.*.*` | push SHA and version tags, then deploy to `prod` after approval |
+| `rollback` | manual | deploy any image tag that exists in ECR |
+
+Deploy jobs run on a runner on the k3s server that uses the instance role (ADR 0004).
+Register it after every `terraform apply` with `bash ops/register-runner.sh <token>`.
+
+Rollback: Actions -> rollback -> Run workflow -> image tag, or from a terminal
+`bash ops/rollback.sh` (previous revision) / `bash ops/rollback.sh <tag>`.

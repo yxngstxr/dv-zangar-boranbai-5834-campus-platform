@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-17
+
+### Added
+- Terraform: VPC `10.66.0.0/16`, firewall rules, ECR, S3 buckets, secret placeholders, three VMs.
+- k3s cluster of two nodes; self-hosted PostgreSQL and ClickHouse with roles, password policy and daily backups.
+- Kubernetes manifests: Deployment, Service, Ingress, HPA (70% CPU), External Secrets.
+- Deploy on merge to `main`, release with approval, rollback by workflow or script.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
