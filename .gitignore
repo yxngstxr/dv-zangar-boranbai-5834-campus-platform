@@ -20,3 +20,4 @@ data/
 *.key
 backend.hcl
 *.tfplan
+.manifest.tmp

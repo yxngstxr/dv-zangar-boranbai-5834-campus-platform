@@ -31,9 +31,13 @@ if [ -n "${2:-}" ]; then
   if exists "$2"; then
     echo "image tag $2 already in ECR"
   else
-    manifest=$(aws ecr batch-get-image --repository-name "$name" --image-ids "imageTag=$tag" \
-      --query 'images[0].imageManifest' --output text)
-    aws ecr put-image --repository-name "$name" --image-tag "$2" --image-manifest "$manifest" >/dev/null
+    # The manifest must be copied byte for byte, or the new tag points at a different digest.
+    file=.manifest.tmp # relative path: the Windows AWS CLI cannot read an MSYS /tmp path
+    trap 'rm -f "$file"' EXIT
+    aws ecr batch-get-image --repository-name "$name" --image-ids "imageTag=$tag" \
+      --query 'images[0].imageManifest' --output json |
+      "$(command -v python || command -v python3)" -c 'import json,sys; sys.stdout.buffer.write(json.load(sys.stdin).encode())' >"$file"
+    aws ecr put-image --repository-name "$name" --image-tag "$2" --image-manifest "file://./$file" >/dev/null
     echo "tagged $tag as $2"
   fi
 fi
