@@ -21,7 +21,8 @@ id runner >/dev/null 2>&1 || useradd -m -G docker runner
 install -d -o runner -g runner /home/runner/actions-runner
 cd /home/runner/actions-runner
 if [ ! -x ./run.sh ]; then
-  v=\$(curl -fsS https://api.github.com/repos/actions/runner/releases/latest | grep -m1 tag_name | sed 's/.*\"v\\([^\"]*\\)\".*/\\1/')
+  rel=\$(curl -fsS https://api.github.com/repos/actions/runner/releases/latest)
+  v=\$(echo \"\$rel\" | grep -m1 tag_name | sed 's/.*\"v\\([^\"]*\\)\".*/\\1/')
   curl -fsSL -o runner.tgz https://github.com/actions/runner/releases/download/v\$v/actions-runner-linux-x64-\$v.tar.gz
   tar xzf runner.tgz && rm runner.tgz && chown -R runner:runner .
 fi
