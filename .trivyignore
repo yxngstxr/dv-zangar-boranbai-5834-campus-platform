@@ -4,3 +4,8 @@
 # the private subnet; without a public IP the platform would need a paid load balancer
 # and NAT Gateway. Only port 80 is open to the internet (infra/security.tf).
 AVD-AWS-0164
+
+# The ConfigMap holds only the PATHS of the secret files (DB_PASSWORD_FILE=/etc/...), chosen
+# by the application's *_FILE convention. The scanner matches the key names, not the values.
+# The secrets themselves live in Secrets Manager and in a Kubernetes Secret (k8s/app/external-secret.yaml).
+AVD-KSV-0109
