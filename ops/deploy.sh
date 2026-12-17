@@ -10,11 +10,14 @@ usage() {
 tag=$1
 version=${2:-$1}
 cd "$(dirname "$0")/.."
+sha=$(bash ops/resolve-sha.sh "$tag") # /info shows the git SHA even when we deploy by version
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp -r k8s/app "$work/app"
-sed -i "s/CHANGE_ME/$tag/g; s/GIT_SHA_PLACEHOLDER/$tag/; s/APP_VERSION_PLACEHOLDER/$version/" "$work"/app/*.yaml
+sed -i "s/CHANGE_ME/$tag/g; s/GIT_SHA_PLACEHOLDER/$sha/; s/APP_VERSION_PLACEHOLDER/$version/" "$work"/app/*.yaml
 
-kubectl kustomize "$work/app" | bash ops/k8s-apply.sh
+# on the CI runner (the k3s server) only the k3s binary exists
+kc=$(command -v kubectl || echo "k3s kubectl")
+$kc kustomize "$work/app" | bash ops/k8s-apply.sh
 bash ops/ssm-run.sh server 'k3s kubectl -n library rollout status deploy/library --timeout=240s'

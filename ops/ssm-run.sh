@@ -20,7 +20,8 @@ id=$(aws ec2 describe-instances --filters "Name=tag:Name,Values=dv-zangar-boranb
 [ -n "$id" ] || { echo "no running VM named $name" >&2; exit 1; }
 
 # The commands run in a script file; its output is returned base64-encoded.
-params=$(python -c '
+py=$(command -v python || command -v python3)
+params=$("$py" -c '
 import base64, json, sys
 script = "\n".join(open(a[5:], encoding="utf-8").read() if a.startswith("file:") else a for a in sys.argv[1:])
 b64 = base64.b64encode(script.encode()).decode()
@@ -38,7 +39,7 @@ for _ in $(seq 1 120); do
 done
 aws ssm get-command-invocation --command-id "$cmd" --instance-id "$id" \
   --query StandardOutputContent --output text | tr -d '\r\n' |
-  env -u PYTHONUTF8 -u PYTHONIOENCODING python -c '
+  env -u PYTHONUTF8 -u PYTHONIOENCODING "$py" -c '
 import base64, sys
 data = sys.stdin.read().strip()
 data = data[: len(data) // 4 * 4]  # SSM cuts long output: keep whole base64 groups

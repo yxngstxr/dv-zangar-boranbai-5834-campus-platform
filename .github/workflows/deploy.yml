@@ -1,0 +1,30 @@
+# CD: every merge to main is built, pushed to ECR (tag = 12-char git SHA) and deployed.
+# The job runs on a self-hosted runner on the k3s server, which uses the VM's instance
+# role: no cloud keys in GitHub. It never runs on pull requests (see ADR 0004).
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, lab-server]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push the image
+        run: bash ops/push-image.sh "${GITHUB_SHA::12}"
+      - name: Deploy
+        run: bash ops/deploy.sh "${GITHUB_SHA::12}" "main-${GITHUB_SHA::7}"
+      - name: Smoke test
+        run: bash ops/smoke-test.sh "${GITHUB_SHA::12}"
+      - name: Roll back if the new version is not healthy
+        if: failure()
+        run: bash ops/rollback.sh
