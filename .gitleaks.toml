@@ -1,0 +1,9 @@
+# Accepted false positive. k8s/app/external-secret.yaml only contains template
+# placeholders such as "{{ .db_pw }}" that External Secrets fills in from AWS Secrets Manager;
+# the rule "kubernetes-secret-yaml" reacts to the word "secret" and the high-entropy template.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "External Secrets template placeholders"
+paths = ['''k8s/app/external-secret\.yaml''']

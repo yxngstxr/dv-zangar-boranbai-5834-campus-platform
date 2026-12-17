@@ -137,3 +137,18 @@ bash ops/ssm-run.sh db '/opt/ops/restore.sh postgres latest'
 ```
 
 Backups run daily at 04:06 UTC (`6 4 * * *`) and expire after 30 days.
+
+## Kubernetes
+
+Manifests are in `k8s/` (Kustomize). The cluster add-on External Secrets Operator is in `k8s/platform/`.
+
+```bash
+bash ops/bootstrap-cluster.sh                  # once: External Secrets Operator
+bash ops/push-image.sh <git-sha>               # build and push to ECR
+bash ops/deploy.sh <git-sha> <version>         # deploy and wait for the rollout
+bash ops/ssm-run.sh server 'k3s kubectl -n library rollout undo deploy/library'   # roll back
+bash ops/rotate-db-password.sh                 # rotate app_rw end to end
+bash ops/ssm-run.sh server 'file:ops/hpa-drill.sh'        # autoscaling under load
+bash ops/ssm-run.sh server 'file:ops/node-drill.sh'       # drain a node
+bash ops/ssm-run.sh server 'file:ops/rollout-drill.sh'    # rolling update + rollback under load
+```
