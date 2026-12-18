@@ -1,0 +1,27 @@
+# terraform output (2026-12-18)
+app_log_group = "/dv-zangar-boranbai-5834/app"
+app_url = "http://44.214.56.223"
+backups_bucket = "dv-zangar-boranbai-5834-backups-758358555496"
+db_private_ip = "10.66.10.20"
+ecr_repository_url = "758358555496.dkr.ecr.us-east-1.amazonaws.com/dv-zangar-boranbai-5834/app"
+files_bucket = "dv-zangar-boranbai-5834-files-758358555496"
+instances = {
+  "agent" = "i-0f48ef99d935d52d8"
+  "db" = "i-08fc6683ce56d08c3"
+  "server" = "i-095527eeffb1ec405"
+}
+secret_names = [
+  "dv-zangar-boranbai-5834/db",
+  "dv-zangar-boranbai-5834/app",
+]
+security_groups = {
+  "agent" = "sg-0ed42ac83c82ec4a4"
+  "db" = "sg-0fb7059c186a2395c"
+  "server" = "sg-061441f7f591e9118"
+}
+subnets = {
+  "private" = "10.66.10.0/24"
+  "public" = "10.66.0.0/24"
+}
+vpc_cidr = "10.66.0.0/16"
+vpc_id = "vpc-093da67804c4e1d17"
