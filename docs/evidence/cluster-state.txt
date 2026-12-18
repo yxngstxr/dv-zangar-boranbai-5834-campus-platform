@@ -1,0 +1,85 @@
+## nodes
+NAME                          STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                            CONTAINER-RUNTIME
+ip-10-66-0-10.ec2.internal    Ready    control-plane   43h   v1.37.3+k3s1   10.66.0.10    <none>        Amazon Linux 2023.12.20261215   6.18.65-133.195.amzn2023.x86_64 (amd64)   containerd://2.3.7-k3s1
+ip-10-66-10-12.ec2.internal   Ready    <none>          43h   v1.37.3+k3s1   10.66.10.12   <none>        Amazon Linux 2023.12.20261215   6.18.65-133.195.amzn2023.x86_64 (amd64)   containerd://2.3.7-k3s1
+
+## resources
+NAMESPACE          NAME                                               READY   UP-TO-DATE   AVAILABLE   AGE
+external-secrets   deployment.apps/external-secrets                   1/1     1            1           17h
+external-secrets   deployment.apps/external-secrets-cert-controller   1/1     1            1           17h
+external-secrets   deployment.apps/external-secrets-webhook           1/1     1            1           17h
+kube-system        deployment.apps/coredns                            1/1     1            1           43h
+kube-system        deployment.apps/local-path-provisioner             1/1     1            1           43h
+kube-system        deployment.apps/metrics-server                     1/1     1            1           43h
+kube-system        deployment.apps/traefik                            1/1     1            1           43h
+library            deployment.apps/library                            2/2     2            2           17h
+monitoring         deployment.apps/grafana                            1/1     1            1           16h
+monitoring         deployment.apps/kube-state-metrics                 1/1     1            1           16h
+monitoring         deployment.apps/prometheus                         1/1     1            1           16h
+
+NAMESPACE          NAME                               TYPE           CLUSTER-IP      EXTERNAL-IP              PORT(S)                      AGE
+default            service/kubernetes                 ClusterIP      10.43.0.1       <none>                   443/TCP                      43h
+external-secrets   service/external-secrets-webhook   ClusterIP      10.43.54.62     <none>                   443/TCP                      17h
+kube-system        service/kube-dns                   ClusterIP      10.43.0.10      <none>                   53/UDP,53/TCP,9153/TCP       43h
+kube-system        service/metrics-server             ClusterIP      10.43.54.194    <none>                   443/TCP                      43h
+kube-system        service/traefik                    LoadBalancer   10.43.85.172    10.66.0.10,10.66.10.12   80:31011/TCP,443:32524/TCP   43h
+library            service/library                    ClusterIP      10.43.10.10     <none>                   80/TCP                       17h
+monitoring         service/grafana                    ClusterIP      10.43.10.43     <none>                   3000/TCP                     16h
+monitoring         service/kube-state-metrics         ClusterIP      10.43.178.171   <none>                   8080/TCP                     16h
+monitoring         service/prometheus                 ClusterIP      10.43.109.2     <none>                   9090/TCP                     16h
+
+NAMESPACE    NAME                                CLASS     HOSTS   ADDRESS                  PORTS   AGE
+library      ingress.networking.k8s.io/library   traefik   *       10.66.0.10,10.66.10.12   80      17h
+monitoring   ingress.networking.k8s.io/grafana   traefik   *       10.66.0.10,10.66.10.12   80      16h
+
+NAMESPACE   NAME                                          REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+library     horizontalpodautoscaler.autoscaling/library   Deployment/library   cpu: 3%/70%   2         6         2          17h
+
+NAMESPACE    NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+monitoring   persistentvolumeclaim/prometheus-data   Bound    pvc-459b8409-2fd0-4dde-8dd6-c077fda70a87   5Gi        RWO            local-path     <unset>                 16h
+
+## deployment limits and probes
+{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}
+/healthz /readyz
+
+## app user
+uid=10001(app) gid=10001(app) groups=10001(app)
+
+## node identity (no keys on the VM)
+{
+  "Code" : "Success",
+  "LastUpdated" : "2026-12-18T12:32:16Z",
+  "InstanceProfileArn" : "arn:aws:iam::758358555496:instance-profile/LabInstanceProfile",
+  "InstanceProfileId" : "AIPA3BENRHNUKH4CB2S7M"
+}/home/runner/.aws:
+total 0
+drwxr-xr-x. 3 runner runner  17 Dec 17 20:08 .
+0
+
+## pods
+external-secrets external-secrets-5dc7ff46b6-h6mnj Running 17h
+external-secrets external-secrets-cert-controller-66dc66b585-4gfxt Running 17h
+external-secrets external-secrets-webhook-6f4bf5cd79-79chx Running 17h
+kube-system coredns-b665f9f77-46lvr Running 43h
+kube-system helm-install-external-secrets-6s654 Completed ip-10-66-0-10.ec2.internal
+kube-system helm-install-gateway-api-crd-s25zs Completed ip-10-66-0-10.ec2.internal
+kube-system helm-install-traefik-crd-nczz9 Completed ip-10-66-0-10.ec2.internal
+kube-system helm-install-traefik-z97w5 Completed 43h
+kube-system local-path-provisioner-56c6584955-ws9zq Running 43h
+kube-system metrics-server-7ff696777f-w655d Running 43h
+kube-system svclb-traefik-3486c539-cwp9j Running 43h
+kube-system svclb-traefik-3486c539-zgf5b Running 43h
+kube-system traefik-587fc9b5d6-l5ggw Running 43h
+library library-74db4b6549-x65rq Running ip-10-66-0-10.ec2.internal
+library library-74db4b6549-zhbvt Running ip-10-66-10-12.ec2.internal
+logging fluent-bit-6npht Running ip-10-66-10-12.ec2.internal
+logging fluent-bit-gmrw9 Running ip-10-66-0-10.ec2.internal
+monitoring grafana-689456ccf8-mc6hh Running 15h
+monitoring kube-state-metrics-857b6ddffc-fvp6n Running 16h
+monitoring node-exporter-cncbw Running 15h
+monitoring node-exporter-csdwn Running 15h
+monitoring prometheus-57df8bdd8f-c7llj Running 15h
+
+## external secrets
+NAME              STORETYPE     STORE   REFRESH INTERVAL   STATUS         READY   LAST SYNC
+library-secrets   SecretStore   aws     1m                 SecretSynced   True    11s
