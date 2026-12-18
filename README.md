@@ -118,6 +118,7 @@ terraform -chdir=infra plan                                # must say: No change
 | [0004](docs/adr/0004-cd-with-a-self-hosted-runner.md) | CD with a self-hosted runner and the instance role |
 | [0005](docs/adr/0005-prometheus-and-grafana-in-the-cluster.md) | Prometheus and Grafana in the cluster |
 | [0006](docs/adr/0006-logs-to-cloudwatch-with-fluent-bit.md) | Fluent Bit to CloudWatch Logs |
+| [0007](docs/adr/0007-nat-on-the-server-instead-of-a-nat-gateway.md) | NAT on the k3s server instead of a NAT Gateway |
 
 ## Cost
 

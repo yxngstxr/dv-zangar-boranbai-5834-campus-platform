@@ -21,3 +21,4 @@ data/
 backend.hcl
 *.tfplan
 .manifest.tmp
+docs/report.html
