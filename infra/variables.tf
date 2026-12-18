@@ -39,7 +39,7 @@ variable "instance_types" {
   type        = map(string)
   default = {
     server = "t3.medium"
-    agent  = "t3.small"
+    agent  = "t3.medium"
     db     = "t3.medium"
   }
 }

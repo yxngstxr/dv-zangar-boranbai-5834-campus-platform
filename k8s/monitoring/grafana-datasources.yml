@@ -1,0 +1,35 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus.monitoring.svc:9090
+    isDefault: true
+
+  # reporting connects as the read-only role app_ro
+  - name: PostgreSQL (app_ro)
+    uid: postgres
+    type: postgres
+    access: proxy
+    url: 10.66.10.20:5432
+    user: app_ro
+    jsonData:
+      database: campus
+      sslmode: disable
+      postgresVersion: 1700
+    secureJsonData:
+      password: $APP_RO_PASSWORD
+
+  - name: ClickHouse (events)
+    uid: clickhouse
+    type: grafana-clickhouse-datasource
+    jsonData:
+      host: 10.66.10.20
+      port: 8123
+      protocol: http
+      secure: false
+      username: analytics
+      defaultDatabase: campus
+    secureJsonData:
+      password: $CLICKHOUSE_PASSWORD

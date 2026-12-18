@@ -168,6 +168,7 @@ Register it after every `terraform apply` with `bash ops/register-runner.sh <tok
 Rollback: Actions -> rollback -> Run workflow -> image tag, or from a terminal
 `bash ops/rollback.sh` (previous revision) / `bash ops/rollback.sh <tag>`.
 
+feat/logging
 ## Logs
 
 The application writes JSON lines (with a `request_id` that is also returned in the
@@ -179,3 +180,27 @@ bash ops/deploy-logging.sh                 # Fluent Bit (the log group comes fro
 curl -i -H 'X-Request-ID: demo-1' http://<server address>/api/items
 bash ops/log-query.sh demo-1               # Logs Insights query by request_id
 ```
+
+## Monitoring
+
+Prometheus, Grafana, kube-state-metrics and node-exporter run in the `monitoring` namespace
+(`k8s/monitoring/`); the database VM exports its own metrics.
+
+```bash
+bash ops/init-secrets.sh                   # also creates the Grafana admin password
+bash ops/deploy-monitoring.sh              # deploy or update
+bash ops/ssm-run.sh server 'file:ops/prom-targets.sh'   # targets and alert rules
+bash ops/alert-drill.sh                    # stop PostgreSQL on purpose and watch the alerts
+```
+
+Grafana: `http://<server address>/grafana` (user `admin`, password in Secrets Manager under
+`dv-zangar-boranbai-5834/app`, key `grafana_admin_password`). The dashboard "Library books -
+service health" is exported in `k8s/monitoring/library-books.json`.
+
+| Alert | Condition (variant values) |
+|---|---|
+| HighErrorRate | 5xx responses above 1 % for 2 minutes |
+| HighLatencyP95 | p95 above 800 ms for 2 minutes |
+| DatabaseDown | the app or the exporter cannot reach PostgreSQL for 1 minute |
+| PodRestarting, NodeDiskAlmostFull, TargetDown | restarts, disk above 85 %, unreachable target |
+main

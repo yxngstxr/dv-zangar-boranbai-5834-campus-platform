@@ -9,3 +9,9 @@ AVD-AWS-0164
 # by the application's *_FILE convention. The scanner matches the key names, not the values.
 # The secrets themselves live in Secrets Manager and in a Kubernetes Secret (k8s/app/external-secret.yaml).
 AVD-KSV-0109
+
+# node-exporter reports the node, not the container: it needs the host network (Prometheus scrapes
+# the node address) and a read-only view of the host filesystem. It runs as a non-root user with
+# every capability dropped and a read-only root filesystem.
+AVD-KSV-0009
+AVD-KSV-0121
