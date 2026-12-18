@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Monitoring: Prometheus, Grafana, kube-state-metrics, node-exporter, six alert rules and a dashboard exported as JSON.
+- `ops/alert-drill.sh`: stops PostgreSQL on purpose and shows the alerts firing and resolving.
+
+### Changed
+- The k3s agent node is now `t3.medium` (the monitoring stack did not fit on `t3.small`).
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
