@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Library books: my service in production</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Segoe UI, Arial, sans-serif; color: #1b1f24; }
+.s { width: 1280px; height: 720px; padding: 48px 64px; page-break-after: always; position: relative; background: #fff; overflow: hidden; }
+.s h1 { font-size: 40px; margin: 0 0 20px; color: #0b3d62; }
+.s h2 { font-size: 22px; margin: 18px 0 6px; color: #0b3d62; }
+.s li, .s p { font-size: 22px; line-height: 1.4; margin: 6px 0; }
+.s ul { padding-left: 26px; margin: 4px 0; }
+.num { position: absolute; right: 28px; bottom: 16px; font-size: 14px; color: #888; }
+table { border-collapse: collapse; font-size: 19px; }
+td, th { border: 1px solid #bbb; padding: 5px 10px; text-align: left; }
+th { background: #e8eef4; }
+.cols { display: flex; gap: 28px; } .cols > div { flex: 1; }
+img { max-width: 100%; border: 1px solid #ccc; }
+.big { font-size: 64px; font-weight: 700; color: #0b3d62; }
+.tag { display: inline-block; background: #e8eef4; border-radius: 6px; padding: 2px 10px; font-size: 18px; margin: 2px; }
+.title { background: #0b3d62; color: #fff; } .title h1 { color: #fff; font-size: 54px; margin-top: 190px; } .title p { color: #cfe3f3; }
+.box { border: 2px solid #0b3d62; border-radius: 8px; padding: 8px 14px; font-size: 19px; background: #f4f8fb; }
+</style></head><body>
+
+<div class="s title"><h1>Library books in production</h1>
+<p>A library catalogue service and the platform that runs it on AWS</p>
+<p style="margin-top:60px">Zangar Boranbai · s23067958 · CSS4003 DevOps 2 final project</p>
+<p>github.com/yxngstxr/dv-zangar-boranbai-5834-campus-platform</p></div>
+
+<div class="s"><h1>The problem and my variant</h1>
+<p>Take a small FastAPI app and run it like a real team would: reproducible, secure, observable, recoverable.</p>
+<table><tr><th>Field</th><th>Value</th><th>Field</th><th>Value</th></tr>
+<tr><td>prefix</td><td>dv-zangar-boranbai-5834</td><td>cluster</td><td>k3s, 2 nodes</td></tr>
+<tr><td>VPC</td><td>10.66.0.0/16</td><td>logging</td><td>Fluent Bit → CloudWatch</td></tr>
+<tr><td>database</td><td>PostgreSQL (self-hosted) + ClickHouse</td><td>password policy</td><td>13+ chars, symbol</td></tr>
+<tr><td>HPA</td><td>70 % CPU</td><td>alerts</td><td>5xx &gt; 1 %, p95 &gt; 800 ms</td></tr>
+<tr><td>backup</td><td>04:06 UTC daily</td><td>retention</td><td>30 days</td></tr></table>
+<p style="margin-top:18px">Track: AWS Learner Lab, ~104 USD/month if left on, ~6 USD used.</p><div class="num">2</div></div>
+
+<div class="s"><h1>Architecture</h1>
+<div class="cols"><div>
+<div class="box"><b>Public subnet 10.66.0.0/24</b><br>k3s server: Traefik ingress, NAT for the private subnet, GitHub runner. Only port 80 is open to the internet.</div><br>
+<div class="box"><b>Private subnet 10.66.10.0/24</b><br>k3s agent (app pods, Prometheus, Grafana) and the database VM (PostgreSQL 17, ClickHouse). No public addresses.</div><br>
+<div class="box"><b>AWS services</b><br>ECR images · Secrets Manager · S3 backups (30 d) · CloudWatch Logs (7 d)</div></div>
+<div><ul><li>No SSH: admin through SSM</li><li>Nodes use the lab instance role: no keys on VMs or pods</li><li>No NAT Gateway: the server does NAT (saves ~33 USD/month, ADR 0007)</li><li>Database accepts only the k3s nodes (security group references)</li></ul></div></div><div class="num">3</div></div>
+
+<div class="s"><h1>How it is deployed: everything is code</h1>
+<div class="cols"><div><ul><li><b>Terraform</b>: VPC, 3 VMs, ECR, buckets with lifecycle, firewall, secret placeholders; remote state in S3</li><li><b>User data</b> bootstraps k3s and the database, no manual steps</li><li><b>Scripts</b> in <code>ops/</code> (set -euo pipefail): secrets, cluster, deploy, backup, restore</li></ul>
+<p class="big">57 → 0 → 57</p><p>destroy 4.5 min, apply 1.5 min, full platform back in ~15 min, plan: <i>No changes</i></p></div>
+<div><img src="../screenshots/13-tf-output.jpg"></div></div><div class="num">4</div></div>
+
+<div class="s"><h1>CI/CD with Git workflow</h1>
+<div class="cols"><div><ul><li>Issue → branch → PR → merge: <b>13 PRs</b>, conventional commits, 4 releases</li><li><code>main</code> protected: 6 required checks</li><li><b>CI</b>: lint, tests, password policy, gitleaks, pip-audit, Trivy (image and IaC)</li><li><b>CD</b>: merge → build → ECR (SHA tag) → deploy → smoke test → auto rollback</li><li><b>Release</b> tag v*: deploy to <i>prod</i> after my approval</li><li><b>Rollback</b>: one workflow run</li><li>Self-hosted runner uses the instance role: no cloud keys in GitHub</li></ul></div>
+<div><img src="../screenshots/47-cd-release-approved.jpg"><p style="font-size:16px">Release waits for approval, then deploys</p></div></div><div class="num">5</div></div>
+
+<div class="s"><h1>Kubernetes: it survives failures and load</h1>
+<table><tr><th>Drill</th><th>Result</th></tr>
+<tr><td>HPA under load (target 70 %)</td><td>CPU 168 % → 2 → 6 replicas, 28,985 requests, all 200</td></tr>
+<tr><td>Drain a node under load</td><td>pods moved to the other node, 33,189 × 200</td></tr>
+<tr><td>Rolling update + rollback</td><td>0 failed requests (33,519 × 200)</td></tr></table>
+<ul style="margin-top:14px"><li>Deployment: 2 replicas, requests/limits, liveness <code>/healthz</code>, readiness <code>/readyz</code>, PDB, non-root, read-only filesystem</li><li>Image: multi-stage, uid 10001, 116 MB, tags: git SHA + semver, never <code>latest</code></li></ul><div class="num">6</div></div>
+
+<div class="s"><h1>Database and secrets</h1>
+<div class="cols"><div><h2>PostgreSQL on its own VM</h2><ul><li><b>admin</b> DDL · <b>app_rw</b> DML only · <b>app_ro</b> SELECT only (Grafana)</li><li>Proof: app_ro INSERT denied, app_rw DROP denied</li><li>Policy in the database (credcheck, 13+, symbol) and in the app endpoint</li><li>Daily backup to S3, restore tested: drop table → restore → data back</li><li>ClickHouse receives write events</li></ul></div>
+<div><h2>Secrets</h2><ul><li>Everything in Secrets Manager</li><li>External Secrets Operator → Kubernetes Secret → files in the pod</li><li>Rotation: new password in Secrets Manager → DB and pods updated, app keeps working</li><li>gitleaks on the full history: clean</li></ul></div></div><div class="num">7</div></div>
+
+<div class="s"><h1>Monitoring and logging</h1>
+<div class="cols"><div><ul><li>Prometheus: app, nodes, containers, database exporters</li><li>Grafana RED dashboard (JSON in repo)</li><li>6 alerts, including 5xx &gt; 1 % and p95 &gt; 800 ms</li><li><b>Fired on purpose</b>: stopped PostgreSQL → <i>DatabaseDown</i> in 1.5 min, <i>HighErrorRate</i>, then resolved</li><li>Fluent Bit → CloudWatch Logs, 7 days; one <code>request_id</code> is found with Logs Insights</li></ul></div>
+<div><img src="../screenshots/56-grafana-24h-top.jpg"></div></div><div class="num">8</div></div>
+
+<div class="s"><h1>Live demo</h1>
+<ul><li>App: http://107.21.225.84 · <code>/info</code> shows version and git SHA</li><li>Actions: deploy, release with approval, rollback</li><li>Grafana dashboard · CloudWatch query by request_id</li><li>Roles: app_ro cannot write, app_rw cannot drop</li></ul>
+<p style="margin-top:30px">Backup: demo video (YouTube) in the README.</p><div class="num">9</div></div>
+
+<div class="s"><h1>Decisions, limits and next steps</h1>
+<div class="cols"><div><h2>Decisions (7 ADRs)</h2><ul><li>k3s on VMs, database on its own VM</li><li>Self-hosted runner instead of OIDC (lab limit)</li><li>ESO for secrets, NAT on the server</li></ul></div>
+<div><h2>Known limits and next</h2><ul><li>No Alertmanager: alerts are visible, not sent</li><li>App exits if the database is down at start: add retry</li><li>Single NAT and single DB node</li><li>HTTPS with cert-manager</li></ul></div></div>
+<p style="margin-top:30px"><b>Thank you. Questions?</b></p><div class="num">10</div></div>
+</body></html>
