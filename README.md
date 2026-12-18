@@ -4,8 +4,7 @@ CSS4003 DevOps 2 final project by Zangar Boranbai (s23067958): a library catalog
 (FastAPI) and the platform that runs it in production on AWS (Learner Lab). Built from the
 [course template](https://github.com/weeebdev-edu/css4003-final-project).
 
-Demo video (3–5 min): **VIDEO_LINK** · Live URL while the lab runs: `http://107.21.225.84`
-(Grafana at `/grafana`) · Report: `docs/report.pdf`
+Demo video (3–5 min): **VIDEO_LINK** · Live URL: none, the platform was destroyed on 2026-12-18 after the final checks (rebuild with "Deploy from zero") · Report: `docs/report.pdf`
 
 Each item is a book: `title`, `author`, `description`, and an optional attachment.
 
@@ -124,7 +123,7 @@ terraform -chdir=infra plan                                # must say: No change
 
 Estimate in the AWS Pricing Calculator (us-east-1, on demand): see `docs/cost.md`.
 About 3.5 USD per day (104 USD per month) if left running, roughly 0 when destroyed. The final `terraform destroy`
-output is in the report (section 15).
+output (57 resources) is in `docs/evidence/final-destroy.txt` and the report (section 15).
 
 ## The application
 

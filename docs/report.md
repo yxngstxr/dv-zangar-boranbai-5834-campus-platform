@@ -7,7 +7,7 @@
 | Final commit / tag | FINAL_SHA (tag `final`, release `v1.0.0`) |
 | Track | AWS Learner Lab (us-east-1) |
 | Demo video | VIDEO_LINK |
-| Live URL (while the lab runs) | http://107.21.225.84 · Grafana: http://107.21.225.84/grafana (the address changed when I rebuilt the platform from zero, section 13; the screenshots and the video show the earlier address 44.214.56.223) |
+| Live URL | none: the platform was destroyed after the final checks (section 15). The video and the screenshots show it running (address 44.214.56.223 before the rebuild in section 13). |
 
 Evidence is a screenshot (`docs/screenshots`), command output (`docs/evidence`) or a link to a file,
 PR or pipeline run. Paths are relative to the repository.
@@ -245,8 +245,8 @@ Nodes use the lab instance role, administration is through SSM (no SSH). The sam
 ## 15. Cost and teardown
 
 - Monthly estimate: about 104 USD if everything runs 24/7 (3 × t3.medium, 90 GB gp3, one public IPv4, secrets, logs); no NAT Gateway and no load balancer. Calculator: https://calculator.aws/#/estimate?id=5b4b6a665e45b404058dd10b4667cfc7a5d05c15 (Fig. 68, [`docs/cost.md`](cost.md)).
-- Used so far: about 6 of 50 USD of the lab credit.
-- What I destroyed and when: on Dec 18 at 13:53 UTC I ran `terraform destroy` (57 resources destroyed, see section 13 and `docs/evidence/terraform-destroy.txt`) and rebuilt everything to prove reproducibility. The rebuilt platform runs for the defence (Dec 19) and is destroyed afterwards with the same command; the output of that final destroy is added to `docs/evidence/` and to the repository after the defence.
+- Used: about 6 of 50 USD of the lab credit.
+- What I destroyed and when: on Dec 18 at 13:53 UTC a first `terraform destroy` and `apply` proved reproducibility (section 13). At 14:38 UTC I ran the final `terraform destroy`: **57 resources destroyed** in 4.8 minutes (`docs/evidence/final-destroy.txt`). A check afterwards found no instances, VPC, Elastic IP, secrets, buckets, ECR repository or log groups; only the Terraform state bucket remains, because it is created outside Terraform and costs almost nothing (`docs/evidence/after-final-destroy.txt`). The defence uses this report, the slides and the demo video; the platform can be rebuilt with the steps in the README.
 
 ![Fig. 68: Pricing Calculator estimate](screenshots/68-cost-calculator.jpg)
 

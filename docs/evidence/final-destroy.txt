@@ -1,0 +1,1831 @@
+started 2026-12-18 14:38:38Z
+data.aws_caller_identity.current: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_caller_identity.current: Read complete after 1s [id=758358555496]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+Terraform will perform the following actions:
+  # aws_cloudwatch_log_group.app will be destroyed
+  - resource "aws_cloudwatch_log_group" "app" {
+      - arn                         = "arn:aws:logs:us-east-1:758358555496:log-group:/dv-zangar-boranbai-5834/app" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/dv-zangar-boranbai-5834/app" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/dv-zangar-boranbai-5834/app" -> null
+      - region                      = "us-east-1" -> null
+      - retention_in_days           = 7 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+  # aws_ecr_lifecycle_policy.app will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "app" {
+      - id          = "dv-zangar-boranbai-5834/app" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Keep the last 20 images"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 20
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - region      = "us-east-1" -> null
+      - registry_id = "758358555496" -> null
+      - repository  = "dv-zangar-boranbai-5834/app" -> null
+    }
+  # aws_ecr_repository.app will be destroyed
+  - resource "aws_ecr_repository" "app" {
+      - arn                  = "arn:aws:ecr:us-east-1:758358555496:repository/dv-zangar-boranbai-5834/app" -> null
+      - force_delete         = true -> null
+      - id                   = "dv-zangar-boranbai-5834/app" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "dv-zangar-boranbai-5834/app" -> null
+      - region               = "us-east-1" -> null
+      - registry_id          = "758358555496" -> null
+      - repository_url       = "758358555496.dkr.ecr.us-east-1.amazonaws.com/dv-zangar-boranbai-5834/app" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+  # aws_eip.server will be destroyed
+  - resource "aws_eip" "server" {
+      - allocation_id            = "eipalloc-0b40e248fb94a04a1" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:758358555496:elastic-ip/eipalloc-0b40e248fb94a04a1" -> null
+      - association_id           = "eipassoc-03786084f4ed84c8d" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0b40e248fb94a04a1" -> null
+      - instance                 = "i-024d7eff8aaf3381f" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-02a74a7584de86f06" -> null
+      - private_dns              = "ip-10-66-0-10.ec2.internal" -> null
+      - private_ip               = "10.66.0.10" -> null
+      - public_dns               = "ec2-107-21-225-84.compute-1.amazonaws.com" -> null
+      - public_ip                = "107.21.225.84" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "us-east-1" -> null
+      - tags                     = {
+          - "Name" = "dv-zangar-boranbai-5834-server-ip"
+        } -> null
+      - tags_all                 = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-server-ip"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+        # (5 unchanged attributes hidden)
+    }
+  # aws_instance.agent will be destroyed
+  - resource "aws_instance" "agent" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:758358555496:instance/i-043343a20294aed29" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-043343a20294aed29" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.medium" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0c4ef944ec9203f6e" -> null
+      - private_dns                          = "ip-10-66-10-210.ec2.internal" -> null
+      - private_ip                           = "10.66.10.210" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0534658a8b355f2bf" -> null
+      - tags                                 = {
+          - "Name" = "dv-zangar-boranbai-5834-k3s-agent"
+        } -> null
+      - tags_all                             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-k3s-agent"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            # k3s agent in the private subnet. Joins the server at first boot.
+            set -euo pipefail
+            exec > >(tee -a /var/log/bootstrap.log) 2>&1
+            echo "bootstrap start $(date -Is)"
+            REGION="us-east-1"
+            K3S_SECRET_ID="dv-zangar-boranbai-5834/k3s-token"
+            # ---- common setup of every VM (Amazon Linux 2023) ----
+            export HOME=/root
+            # Administration only through SSM Session Manager: no SSH daemon.
+            systemctl disable --now sshd.service || true
+            systemctl mask sshd.service || true
+            # The private VMs reach the internet through the server VM, which may still be booting.
+            for i in $(seq 1 90); do
+              curl -fsS -m 5 -o /dev/null https://checkip.amazonaws.com && break
+              echo "waiting for internet access ($i)"
+              sleep 10
+            done
+            # Automatic security updates.
+            dnf -y install dnf-automatic jq
+            sed -i 's/^upgrade_type.*/upgrade_type = security/; s/^apply_updates.*/apply_updates = yes/' /etc/dnf/automatic.conf
+            systemctl enable --now dnf-automatic.timer
+            # ---- common setup of both k3s nodes ----
+            # kubelet pulls images from ECR with the instance role: no registry password anywhere.
+            mkdir -p /var/lib/rancher/credentialprovider/bin
+            curl -fsSL -o /var/lib/rancher/credentialprovider/bin/ecr-credential-provider \
+              "https://storage.googleapis.com/k8s-artifacts-prod/binaries/cloud-provider-aws/v1.31.0/linux/amd64/ecr-credential-provider-linux-amd64"
+            chmod 0755 /var/lib/rancher/credentialprovider/bin/ecr-credential-provider
+            cat > /var/lib/rancher/credentialprovider/config.yaml <<'CFG'
+            apiVersion: kubelet.config.k8s.io/v1
+            kind: CredentialProviderConfig
+            providers:
+              - name: ecr-credential-provider
+                matchImages:
+                  - "*.dkr.ecr.*.amazonaws.com"
+                defaultCacheDuration: "6h"
+                apiVersion: credentialprovider.kubelet.k8s.io/v1
+            CFG
+            TOKEN=$(curl -sX PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+            NODE_IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/local-ipv4)
+            get_k3s_token() {
+              aws secretsmanager get-secret-value --region "$REGION" --secret-id "$K3S_SECRET_ID" \
+                --query SecretString --output text 2>/dev/null
+            }
+            for i in $(seq 1 90); do
+              K3S_TOKEN=$(get_k3s_token || true)
+              if [ -n "$K3S_TOKEN" ] && curl -sk -o /dev/null -m 5 "https://10.66.0.10:6443/ping"; then break; fi
+              echo "waiting for the k3s server ($i)"
+              sleep 10
+            done
+            export K3S_TOKEN
+            curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="v1.37.3+k3s1" K3S_URL="https://10.66.0.10:6443" sh -s - agent \
+              --node-ip "$NODE_IP"
+            echo "bootstrap done $(date -Is)"
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-086226b5252831f82",
+        ] -> null
+        # (10 unchanged attributes hidden)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+      - enclave_options {
+          - enabled = false -> null
+        }
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0c4ef944ec9203f6e" -> null
+        }
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:758358555496:key/e19dc2c6-4c1c-40eb-9291-e898d74621d1" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "ManagedBy" = "terraform"
+              - "Project"   = "dv-zangar-boranbai-5834"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0dcd2a304ea004abd" -> null
+          - volume_size           = 30 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+  # aws_instance.db will be destroyed
+  - resource "aws_instance" "db" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:758358555496:instance/i-09dd52e7b479e2fb0" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-09dd52e7b479e2fb0" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.medium" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-035b8e827bd24afe3" -> null
+      - private_dns                          = "ip-10-66-10-20.ec2.internal" -> null
+      - private_ip                           = "10.66.10.20" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0534658a8b355f2bf" -> null
+      - tags                                 = {
+          - "Name" = "dv-zangar-boranbai-5834-db"
+        } -> null
+      - tags_all                             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-db"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_base64                     = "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" -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-04232bfc7419c3da8",
+        ] -> null
+        # (10 unchanged attributes hidden)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+      - enclave_options {
+          - enabled = false -> null
+        }
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-035b8e827bd24afe3" -> null
+        }
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:758358555496:key/e19dc2c6-4c1c-40eb-9291-e898d74621d1" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "ManagedBy" = "terraform"
+              - "Project"   = "dv-zangar-boranbai-5834"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-08012004618d554e1" -> null
+          - volume_size           = 30 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+  # aws_instance.server will be destroyed
+  - resource "aws_instance" "server" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:758358555496:instance/i-024d7eff8aaf3381f" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-024d7eff8aaf3381f" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.medium" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-02a74a7584de86f06" -> null
+      - private_dns                          = "ip-10-66-0-10.ec2.internal" -> null
+      - private_ip                           = "10.66.0.10" -> null
+      - public_dns                           = "ec2-107-21-225-84.compute-1.amazonaws.com" -> null
+      - public_ip                            = "107.21.225.84" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = false -> null
+      - subnet_id                            = "subnet-03ed9ed405b22768a" -> null
+      - tags                                 = {
+          - "Name" = "dv-zangar-boranbai-5834-k3s-server"
+        } -> null
+      - tags_all                             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-k3s-server"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            # k3s server + NAT for the private subnet. No secrets in this file.
+            set -euo pipefail
+            exec > >(tee -a /var/log/bootstrap.log) 2>&1
+            echo "bootstrap start $(date -Is)"
+            REGION="us-east-1"
+            K3S_SECRET_ID="dv-zangar-boranbai-5834/k3s-token"
+            # NAT first: the agent and database VMs wait for it. A systemd unit restores the
+            # rules after every reboot (the lab stops the VMs when a session ends).
+            dnf -y install iptables-nft
+            echo "net.ipv4.ip_forward = 1" > /etc/sysctl.d/90-nat.conf
+            sysctl -p /etc/sysctl.d/90-nat.conf
+            cat > /usr/local/sbin/nat-rules <<'NAT'
+            #!/bin/sh
+            set -e
+            add() { table=$1; chain=$2; shift 2; iptables -t "$table" -C "$chain" "$@" 2>/dev/null || iptables -t "$table" -I "$chain" "$@"; }
+            add nat POSTROUTING -s 10.66.10.0/24 ! -d 10.66.0.0/16 -j MASQUERADE
+            add filter FORWARD -s 10.66.10.0/24 -j ACCEPT
+            add filter FORWARD -d 10.66.10.0/24 -j ACCEPT
+            NAT
+            chmod 0755 /usr/local/sbin/nat-rules
+            cat > /etc/systemd/system/nat-rules.service <<'UNIT'
+            [Unit]
+            Description=NAT for the private subnet
+            After=network-online.target k3s.service
+            Wants=network-online.target
+            [Service]
+            Type=oneshot
+            RemainAfterExit=yes
+            ExecStart=/usr/local/sbin/nat-rules
+            [Install]
+            WantedBy=multi-user.target
+            UNIT
+            systemctl daemon-reload
+            systemctl enable --now nat-rules.service
+            # ---- common setup of every VM (Amazon Linux 2023) ----
+            export HOME=/root
+            # Administration only through SSM Session Manager: no SSH daemon.
+            systemctl disable --now sshd.service || true
+            systemctl mask sshd.service || true
+            # The private VMs reach the internet through the server VM, which may still be booting.
+            for i in $(seq 1 90); do
+              curl -fsS -m 5 -o /dev/null https://checkip.amazonaws.com && break
+              echo "waiting for internet access ($i)"
+              sleep 10
+            done
+            # Automatic security updates.
+            dnf -y install dnf-automatic jq
+            sed -i 's/^upgrade_type.*/upgrade_type = security/; s/^apply_updates.*/apply_updates = yes/' /etc/dnf/automatic.conf
+            systemctl enable --now dnf-automatic.timer
+            # ---- common setup of both k3s nodes ----
+            # kubelet pulls images from ECR with the instance role: no registry password anywhere.
+            mkdir -p /var/lib/rancher/credentialprovider/bin
+            curl -fsSL -o /var/lib/rancher/credentialprovider/bin/ecr-credential-provider \
+              "https://storage.googleapis.com/k8s-artifacts-prod/binaries/cloud-provider-aws/v1.31.0/linux/amd64/ecr-credential-provider-linux-amd64"
+            chmod 0755 /var/lib/rancher/credentialprovider/bin/ecr-credential-provider
+            cat > /var/lib/rancher/credentialprovider/config.yaml <<'CFG'
+            apiVersion: kubelet.config.k8s.io/v1
+            kind: CredentialProviderConfig
+            providers:
+              - name: ecr-credential-provider
+                matchImages:
+                  - "*.dkr.ecr.*.amazonaws.com"
+                defaultCacheDuration: "6h"
+                apiVersion: credentialprovider.kubelet.k8s.io/v1
+            CFG
+            TOKEN=$(curl -sX PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+            NODE_IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/local-ipv4)
+            get_k3s_token() {
+              aws secretsmanager get-secret-value --region "$REGION" --secret-id "$K3S_SECRET_ID" \
+                --query SecretString --output text 2>/dev/null
+            }
+            # The join token is generated once and kept in Secrets Manager.
+            K3S_TOKEN=$(get_k3s_token || true)
+            if [ -z "$K3S_TOKEN" ]; then
+              K3S_TOKEN=$(openssl rand -hex 32)
+              aws secretsmanager put-secret-value --region "$REGION" --secret-id "$K3S_SECRET_ID" \
+                --secret-string "$K3S_TOKEN" >/dev/null
+            fi
+            export K3S_TOKEN
+            curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="v1.37.3+k3s1" sh -s - server \
+              --node-ip "$NODE_IP" --tls-san "$NODE_IP" \
+              --secrets-encryption --write-kubeconfig-mode 0600
+            systemctl restart nat-rules.service
+            echo "bootstrap done $(date -Is)"
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-063c06a9850591d78",
+        ] -> null
+        # (8 unchanged attributes hidden)
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+      - enclave_options {
+          - enabled = false -> null
+        }
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-02a74a7584de86f06" -> null
+        }
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:758358555496:key/e19dc2c6-4c1c-40eb-9291-e898d74621d1" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "ManagedBy" = "terraform"
+              - "Project"   = "dv-zangar-boranbai-5834"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0eceedb1faf653424" -> null
+          - volume_size           = 30 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+  # aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:us-east-1:758358555496:internet-gateway/igw-0518489f706c8dbf6" -> null
+      - id       = "igw-0518489f706c8dbf6" -> null
+      - owner_id = "758358555496" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "dv-zangar-boranbai-5834-igw"
+        } -> null
+      - tags_all = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-igw"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id   = "vpc-0a6a74126c4d17094" -> null
+    }
+  # aws_route.private_nat will be destroyed
+  - resource "aws_route" "private_nat" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0dbecb57a9150aff51080289494" -> null
+      - igw_firewall                = [] -> null
+      - instance_id                 = "i-024d7eff8aaf3381f" -> null
+      - instance_owner_id           = "758358555496" -> null
+      - network_interface_id        = "eni-02a74a7584de86f06" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-0dbecb57a9150aff5" -> null
+      - state                       = "active" -> null
+        # (12 unchanged attributes hidden)
+    }
+  # aws_route.public_internet will be destroyed
+  - resource "aws_route" "public_internet" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0518489f706c8dbf6" -> null
+      - id                          = "r-rtb-0ac212f08cc4264f41080289494" -> null
+      - igw_firewall                = [] -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "us-east-1" -> null
+      - route_table_id              = "rtb-0ac212f08cc4264f4" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+  # aws_route_table.private will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:758358555496:route-table/rtb-0dbecb57a9150aff5" -> null
+      - id               = "rtb-0dbecb57a9150aff5" -> null
+      - owner_id         = "758358555496" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - network_interface_id       = "eni-02a74a7584de86f06"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "dv-zangar-boranbai-5834-private-rt"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-private-rt"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id           = "vpc-0a6a74126c4d17094" -> null
+    }
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:758358555496:route-table/rtb-0ac212f08cc4264f4" -> null
+      - id               = "rtb-0ac212f08cc4264f4" -> null
+      - owner_id         = "758358555496" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0518489f706c8dbf6"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "dv-zangar-boranbai-5834-public-rt"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-public-rt"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id           = "vpc-0a6a74126c4d17094" -> null
+    }
+  # aws_route_table_association.private will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0fdcc149dcfdaa2d8" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0dbecb57a9150aff5" -> null
+      - subnet_id      = "subnet-0534658a8b355f2bf" -> null
+        # (1 unchanged attribute hidden)
+    }
+  # aws_route_table_association.public will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0e4dfca08759a2701" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0ac212f08cc4264f4" -> null
+      - subnet_id      = "subnet-03ed9ed405b22768a" -> null
+        # (1 unchanged attribute hidden)
+    }
+  # aws_s3_bucket_lifecycle_configuration.backups will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "backups" {
+      - bucket                                 = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - id                                     = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - region                                 = "us-east-1" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+      - rule {
+          - id     = "expire-backups" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+          - abort_incomplete_multipart_upload {
+              - days_after_initiation = 7 -> null
+            }
+          - expiration {
+              - days                         = 30 -> null
+              - expired_object_delete_marker = false -> null
+            }
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+          - noncurrent_version_expiration {
+              - noncurrent_days = 30 -> null
+            }
+        }
+    }
+  # aws_secretsmanager_secret.app will be destroyed
+  - resource "aws_secretsmanager_secret" "app" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/app-P9ffpq" -> null
+      - description                    = "Application secrets (SECRET_KEY)" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/app-P9ffpq" -> null
+      - name                           = "dv-zangar-boranbai-5834/app" -> null
+      - recovery_window_in_days        = 0 -> null
+      - region                         = "us-east-1" -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+  # aws_secretsmanager_secret.db will be destroyed
+  - resource "aws_secretsmanager_secret" "db" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/db-taAnIs" -> null
+      - description                    = "Database passwords (superuser, admin, app_rw, app_ro, ClickHouse)" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/db-taAnIs" -> null
+      - name                           = "dv-zangar-boranbai-5834/db" -> null
+      - recovery_window_in_days        = 0 -> null
+      - region                         = "us-east-1" -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+  # aws_secretsmanager_secret.k3s_token will be destroyed
+  - resource "aws_secretsmanager_secret" "k3s_token" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/k3s-token-UmwrUy" -> null
+      - description                    = "k3s cluster join token" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/k3s-token-UmwrUy" -> null
+      - name                           = "dv-zangar-boranbai-5834/k3s-token" -> null
+      - recovery_window_in_days        = 0 -> null
+      - region                         = "us-east-1" -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+  # aws_security_group.agent will be destroyed
+  - resource "aws_security_group" "agent" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group/sg-086226b5252831f82" -> null
+      - description            = "k3s agent in the private subnet" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-086226b5252831f82" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "kubelet"
+              - from_port        = 10250
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-063c06a9850591d78",
+                ]
+              - self             = false
+              - to_port          = 10250
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "node metrics"
+              - from_port        = 9100
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-063c06a9850591d78",
+                ]
+              - self             = false
+              - to_port          = 9100
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "pod network"
+              - from_port        = 8472
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "udp"
+              - security_groups  = [
+                  - "sg-063c06a9850591d78",
+                ]
+              - self             = false
+              - to_port          = 8472
+            },
+        ] -> null
+      - name                   = "dv-zangar-boranbai-5834-agent" -> null
+      - owner_id               = "758358555496" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "dv-zangar-boranbai-5834-agent"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-agent"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id                 = "vpc-0a6a74126c4d17094" -> null
+        # (1 unchanged attribute hidden)
+    }
+  # aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group/sg-04232bfc7419c3da8" -> null
+      - description            = "PostgreSQL and ClickHouse, reachable only from the cluster nodes" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-04232bfc7419c3da8" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "ClickHouse HTTP"
+              - from_port        = 8123
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-063c06a9850591d78",
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 8123
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL metrics"
+              - from_port        = 9187
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-063c06a9850591d78",
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 9187
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-063c06a9850591d78",
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "node metrics"
+              - from_port        = 9100
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-063c06a9850591d78",
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 9100
+            },
+        ] -> null
+      - name                   = "dv-zangar-boranbai-5834-db" -> null
+      - owner_id               = "758358555496" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "dv-zangar-boranbai-5834-db"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-db"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id                 = "vpc-0a6a74126c4d17094" -> null
+        # (1 unchanged attribute hidden)
+    }
+  # aws_security_group.server will be destroyed
+  - resource "aws_security_group" "server" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group/sg-063c06a9850591d78" -> null
+      - description            = "k3s server: ingress from the internet, NAT for the private subnet" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-063c06a9850591d78" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Traefik ingress"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.66.10.0/24",
+                ]
+              - description      = "Outbound HTTPS of the private subnet through this NAT"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "k3s API"
+              - from_port        = 6443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 6443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "kubelet"
+              - from_port        = 10250
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 10250
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "node metrics"
+              - from_port        = 9100
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 9100
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "pod network"
+              - from_port        = 8472
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "udp"
+              - security_groups  = [
+                  - "sg-086226b5252831f82",
+                ]
+              - self             = false
+              - to_port          = 8472
+            },
+        ] -> null
+      - name                   = "dv-zangar-boranbai-5834-server" -> null
+      - owner_id               = "758358555496" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "dv-zangar-boranbai-5834-server"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-server"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id                 = "vpc-0a6a74126c4d17094" -> null
+        # (1 unchanged attribute hidden)
+    }
+  # aws_subnet.private will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:us-east-1:758358555496:subnet/subnet-0534658a8b355f2bf" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.66.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0534658a8b355f2bf" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "758358555496" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "dv-zangar-boranbai-5834-private"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-private"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id                                         = "vpc-0a6a74126c4d17094" -> null
+        # (5 unchanged attributes hidden)
+    }
+  # aws_subnet.public will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:758358555496:subnet/subnet-03ed9ed405b22768a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az4" -> null
+      - cidr_block                                     = "10.66.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-03ed9ed405b22768a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "758358555496" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "dv-zangar-boranbai-5834-public"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-public"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_id                                         = "vpc-0a6a74126c4d17094" -> null
+        # (5 unchanged attributes hidden)
+    }
+  # aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:us-east-1:758358555496:vpc/vpc-0a6a74126c4d17094" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.66.0.0/16" -> null
+      - default_network_acl_id               = "acl-0a0640f67f238453b" -> null
+      - default_route_table_id               = "rtb-07c47c031a67068cd" -> null
+      - default_security_group_id            = "sg-095da267f4dc375f8" -> null
+      - dhcp_options_id                      = "dopt-0a1732001244f28e8" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0a6a74126c4d17094" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-07c47c031a67068cd" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "758358555496" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "dv-zangar-boranbai-5834-vpc"
+        } -> null
+      - tags_all                             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-vpc"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+  # aws_vpc_endpoint.s3 will be destroyed
+  - resource "aws_vpc_endpoint" "s3" {
+      - arn                        = "arn:aws:ec2:us-east-1:758358555496:vpc-endpoint/vpce-0e1b98e387de0654f" -> null
+      - cidr_blocks                = [
+          - "16.182.0.0/16",
+          - "54.231.0.0/16",
+          - "3.5.0.0/19",
+          - "52.216.0.0/15",
+          - "16.15.156.0/22",
+          - "16.15.96.0/20",
+          - "16.15.160.0/19",
+          - "18.34.0.0/19",
+          - "16.15.64.0/19",
+          - "3.2.103.0/24",
+          - "18.34.232.0/21",
+          - "16.15.192.0/18",
+          - "16.15.112.0/21",
+          - "16.15.120.0/22",
+        ] -> null
+      - dns_entry                  = [] -> null
+      - id                         = "vpce-0e1b98e387de0654f" -> null
+      - ip_address_type            = "ipv4" -> null
+      - network_interface_ids      = [] -> null
+      - owner_id                   = "758358555496" -> null
+      - policy                     = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "*"
+                      - Effect    = "Allow"
+                      - Principal = "*"
+                      - Resource  = "*"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - prefix_list_id             = "pl-63a5400a" -> null
+      - private_dns_enabled        = false -> null
+      - region                     = "us-east-1" -> null
+      - requester_managed          = false -> null
+      - route_table_ids            = [
+          - "rtb-0ac212f08cc4264f4",
+          - "rtb-0dbecb57a9150aff5",
+        ] -> null
+      - security_group_ids         = [] -> null
+      - service_name               = "com.amazonaws.us-east-1.s3" -> null
+      - service_region             = "us-east-1" -> null
+      - state                      = "available" -> null
+      - subnet_ids                 = [] -> null
+      - tags                       = {
+          - "Name" = "dv-zangar-boranbai-5834-s3-endpoint"
+        } -> null
+      - tags_all                   = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "dv-zangar-boranbai-5834-s3-endpoint"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - vpc_endpoint_type          = "Gateway" -> null
+      - vpc_id                     = "vpc-0a6a74126c4d17094" -> null
+        # (2 unchanged attributes hidden)
+      - dns_options {
+          - dns_record_ip_type                             = "service-defined" -> null
+          - private_dns_only_for_inbound_resolver_endpoint = false -> null
+          - private_dns_specified_domains                  = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+  # aws_vpc_security_group_egress_rule.all["agent"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-09dae64e37b13d1b7" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Outbound" -> null
+      - id                     = "sgr-09dae64e37b13d1b7" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-086226b5252831f82" -> null
+      - security_group_rule_id = "sgr-09dae64e37b13d1b7" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+    }
+  # aws_vpc_security_group_egress_rule.all["db"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-079b26df4af1b4598" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Outbound" -> null
+      - id                     = "sgr-079b26df4af1b4598" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id = "sgr-079b26df4af1b4598" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+    }
+  # aws_vpc_security_group_egress_rule.all["server"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-09eb56190517b8a90" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Outbound" -> null
+      - id                     = "sgr-09eb56190517b8a90" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-063c06a9850591d78" -> null
+      - security_group_rule_id = "sgr-09eb56190517b8a90" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+    }
+  # aws_vpc_security_group_ingress_rule.http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "http" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-02646208ebf1045c9" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Traefik ingress" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-02646208ebf1045c9" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-063c06a9850591d78" -> null
+      - security_group_rule_id = "sgr-02646208ebf1045c9" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                = 80 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["api"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0390520a364c0b620" -> null
+      - description                  = "k3s API" -> null
+      - from_port                    = 6443 -> null
+      - id                           = "sgr-0390520a364c0b620" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-063c06a9850591d78" -> null
+      - security_group_rule_id       = "sgr-0390520a364c0b620" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 6443 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["ch_a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0c0a8aa43efb62b1f" -> null
+      - description                  = "ClickHouse HTTP" -> null
+      - from_port                    = 8123 -> null
+      - id                           = "sgr-0c0a8aa43efb62b1f" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-0c0a8aa43efb62b1f" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 8123 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["ch_s"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0aababa1a354c0738" -> null
+      - description                  = "ClickHouse HTTP" -> null
+      - from_port                    = 8123 -> null
+      - id                           = "sgr-0aababa1a354c0738" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-063c06a9850591d78" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-0aababa1a354c0738" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 8123 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["dbnode_a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0d943599cc5ff206e" -> null
+      - description                  = "node metrics" -> null
+      - from_port                    = 9100 -> null
+      - id                           = "sgr-0d943599cc5ff206e" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-0d943599cc5ff206e" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 9100 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["dbnode_s"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-033c17eaa20515c7f" -> null
+      - description                  = "node metrics" -> null
+      - from_port                    = 9100 -> null
+      - id                           = "sgr-033c17eaa20515c7f" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-063c06a9850591d78" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-033c17eaa20515c7f" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 9100 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["flannel_a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-00dc79487b8293d83" -> null
+      - description                  = "pod network" -> null
+      - from_port                    = 8472 -> null
+      - id                           = "sgr-00dc79487b8293d83" -> null
+      - ip_protocol                  = "udp" -> null
+      - referenced_security_group_id = "sg-063c06a9850591d78" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-086226b5252831f82" -> null
+      - security_group_rule_id       = "sgr-00dc79487b8293d83" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 8472 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["flannel_s"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-01ddb74b8d6308607" -> null
+      - description                  = "pod network" -> null
+      - from_port                    = 8472 -> null
+      - id                           = "sgr-01ddb74b8d6308607" -> null
+      - ip_protocol                  = "udp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-063c06a9850591d78" -> null
+      - security_group_rule_id       = "sgr-01ddb74b8d6308607" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 8472 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["kubelet_a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-015e727b8b893ab3c" -> null
+      - description                  = "kubelet" -> null
+      - from_port                    = 10250 -> null
+      - id                           = "sgr-015e727b8b893ab3c" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-063c06a9850591d78" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-086226b5252831f82" -> null
+      - security_group_rule_id       = "sgr-015e727b8b893ab3c" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 10250 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["kubelet_s"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0ae67db075433d264" -> null
+      - description                  = "kubelet" -> null
+      - from_port                    = 10250 -> null
+      - id                           = "sgr-0ae67db075433d264" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-063c06a9850591d78" -> null
+      - security_group_rule_id       = "sgr-0ae67db075433d264" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 10250 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["node_a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-044a21e7da5675f91" -> null
+      - description                  = "node metrics" -> null
+      - from_port                    = 9100 -> null
+      - id                           = "sgr-044a21e7da5675f91" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-063c06a9850591d78" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-086226b5252831f82" -> null
+      - security_group_rule_id       = "sgr-044a21e7da5675f91" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 9100 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["node_s"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-064164c469971e0aa" -> null
+      - description                  = "node metrics" -> null
+      - from_port                    = 9100 -> null
+      - id                           = "sgr-064164c469971e0aa" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-063c06a9850591d78" -> null
+      - security_group_rule_id       = "sgr-064164c469971e0aa" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 9100 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pg_a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-02a9547eb96bc8a5d" -> null
+      - description                  = "PostgreSQL" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-02a9547eb96bc8a5d" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-02a9547eb96bc8a5d" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pg_s"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-091adf28ba25445ba" -> null
+      - description                  = "PostgreSQL" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-091adf28ba25445ba" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-063c06a9850591d78" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-091adf28ba25445ba" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pgexp_a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0dd671383872c2890" -> null
+      - description                  = "PostgreSQL metrics" -> null
+      - from_port                    = 9187 -> null
+      - id                           = "sgr-0dd671383872c2890" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-086226b5252831f82" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-0dd671383872c2890" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 9187 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pgexp_s"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "internal" {
+      - arn                          = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0ad361dee93447961" -> null
+      - description                  = "PostgreSQL metrics" -> null
+      - from_port                    = 9187 -> null
+      - id                           = "sgr-0ad361dee93447961" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-063c06a9850591d78" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04232bfc7419c3da8" -> null
+      - security_group_rule_id       = "sgr-0ad361dee93447961" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                      = 9187 -> null
+    }
+  # aws_vpc_security_group_ingress_rule.nat_https will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "nat_https" {
+      - arn                    = "arn:aws:ec2:us-east-1:758358555496:security-group-rule/sgr-0a19e71ff16a0fabf" -> null
+      - cidr_ipv4              = "10.66.10.0/24" -> null
+      - description            = "Outbound HTTPS of the private subnet through this NAT" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0a19e71ff16a0fabf" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-063c06a9850591d78" -> null
+      - security_group_rule_id = "sgr-0a19e71ff16a0fabf" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "dv-zangar-boranbai-5834"
+        } -> null
+      - to_port                = 443 -> null
+    }
+  # module.backups_bucket.aws_s3_bucket_ownership_controls.this will be destroyed
+  - resource "aws_s3_bucket_ownership_controls" "this" {
+      - bucket = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - id     = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - region = "us-east-1" -> null
+      - rule {
+          - object_ownership = "BucketOwnerEnforced" -> null
+        }
+    }
+  # module.backups_bucket.aws_s3_bucket_policy.this will be destroyed
+  - resource "aws_s3_bucket_policy" "this" {
+      - bucket = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - id     = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::dv-zangar-boranbai-5834-backups-758358555496",
+                          - "arn:aws:s3:::dv-zangar-boranbai-5834-backups-758358555496/*",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region = "us-east-1" -> null
+    }
+  # module.backups_bucket.aws_s3_bucket_public_access_block.this will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "this" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - id                      = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+  # module.backups_bucket.aws_s3_bucket_server_side_encryption_configuration.this will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      - bucket                = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - id                    = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+      - rule {
+          - blocked_encryption_types = [
+              - "SSE-C",
+            ] -> null
+          - bucket_key_enabled       = true -> null
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+  # module.backups_bucket.aws_s3_bucket_versioning.this will be destroyed
+  - resource "aws_s3_bucket_versioning" "this" {
+      - bucket                = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - id                    = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+  # module.backups_bucket.terraform_data.bucket will be destroyed
+  - resource "terraform_data" "bucket" {
+      - id     = "cfbcf2d7-ffcd-32fb-a417-6bdb9e890fa3" -> null
+      - input  = {
+          - name   = "dv-zangar-boranbai-5834-backups-758358555496"
+          - region = "us-east-1"
+        } -> null
+      - output = {
+          - name   = "dv-zangar-boranbai-5834-backups-758358555496"
+          - region = "us-east-1"
+        } -> null
+    }
+  # module.files_bucket.aws_s3_bucket_ownership_controls.this will be destroyed
+  - resource "aws_s3_bucket_ownership_controls" "this" {
+      - bucket = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - id     = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - region = "us-east-1" -> null
+      - rule {
+          - object_ownership = "BucketOwnerEnforced" -> null
+        }
+    }
+  # module.files_bucket.aws_s3_bucket_policy.this will be destroyed
+  - resource "aws_s3_bucket_policy" "this" {
+      - bucket = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - id     = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::dv-zangar-boranbai-5834-files-758358555496",
+                          - "arn:aws:s3:::dv-zangar-boranbai-5834-files-758358555496/*",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region = "us-east-1" -> null
+    }
+  # module.files_bucket.aws_s3_bucket_public_access_block.this will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "this" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - id                      = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+  # module.files_bucket.aws_s3_bucket_server_side_encryption_configuration.this will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      - bucket                = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - id                    = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+      - rule {
+          - blocked_encryption_types = [
+              - "SSE-C",
+            ] -> null
+          - bucket_key_enabled       = true -> null
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+  # module.files_bucket.aws_s3_bucket_versioning.this will be destroyed
+  - resource "aws_s3_bucket_versioning" "this" {
+      - bucket                = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - id                    = "dv-zangar-boranbai-5834-files-758358555496" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+  # module.files_bucket.terraform_data.bucket will be destroyed
+  - resource "terraform_data" "bucket" {
+      - id     = "64935f3d-b66f-60bb-ccb1-d561414c2182" -> null
+      - input  = {
+          - name   = "dv-zangar-boranbai-5834-files-758358555496"
+          - region = "us-east-1"
+        } -> null
+      - output = {
+          - name   = "dv-zangar-boranbai-5834-files-758358555496"
+          - region = "us-east-1"
+        } -> null
+    }
+Plan: 0 to add, 0 to change, 57 to destroy.
+Changes to Outputs:
+  - app_log_group      = "/dv-zangar-boranbai-5834/app" -> null
+  - app_url            = "http://107.21.225.84" -> null
+  - backups_bucket     = "dv-zangar-boranbai-5834-backups-758358555496" -> null
+  - db_private_ip      = "10.66.10.20" -> null
+  - ecr_repository_url = "758358555496.dkr.ecr.us-east-1.amazonaws.com/dv-zangar-boranbai-5834/app" -> null
+  - files_bucket       = "dv-zangar-boranbai-5834-files-758358555496" -> null
+  - instances          = {
+      - agent  = "i-043343a20294aed29"
+      - db     = "i-09dd52e7b479e2fb0"
+      - server = "i-024d7eff8aaf3381f"
+    } -> null
+  - secret_names       = [
+      - "dv-zangar-boranbai-5834/db",
+      - "dv-zangar-boranbai-5834/app",
+    ] -> null
+  - security_groups    = {
+      - agent  = "sg-086226b5252831f82"
+      - db     = "sg-04232bfc7419c3da8"
+      - server = "sg-063c06a9850591d78"
+    } -> null
+  - subnets            = {
+      - private = "10.66.10.0/24"
+      - public  = "10.66.0.0/24"
+    } -> null
+  - vpc_cidr           = "10.66.0.0/16" -> null
+  - vpc_id             = "vpc-0a6a74126c4d17094" -> null
+module.files_bucket.aws_s3_bucket_ownership_controls.this: Destroying... [id=dv-zangar-boranbai-5834-files-758358555496]
+aws_vpc_security_group_ingress_rule.internal["node_a"]: Destroying... [id=sgr-044a21e7da5675f91]
+module.files_bucket.aws_s3_bucket_policy.this: Destroying... [id=dv-zangar-boranbai-5834-files-758358555496]
+module.backups_bucket.aws_s3_bucket_versioning.this: Destroying... [id=dv-zangar-boranbai-5834-backups-758358555496]
+aws_vpc_security_group_ingress_rule.internal["pg_s"]: Destroying... [id=sgr-091adf28ba25445ba]
+module.files_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Destroying... [id=dv-zangar-boranbai-5834-files-758358555496]
+aws_vpc_security_group_egress_rule.all["agent"]: Destroying... [id=sgr-09dae64e37b13d1b7]
+aws_vpc_security_group_ingress_rule.internal["node_s"]: Destroying... [id=sgr-064164c469971e0aa]
+aws_vpc_endpoint.s3: Destroying... [id=vpce-0e1b98e387de0654f]
+aws_instance.db: Destroying... [id=i-09dd52e7b479e2fb0]
+module.files_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["pg_a"]: Destroying... [id=sgr-02a9547eb96bc8a5d]
+module.backups_bucket.aws_s3_bucket_versioning.this: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["kubelet_a"]: Destroying... [id=sgr-015e727b8b893ab3c]
+module.files_bucket.aws_s3_bucket_policy.this: Destruction complete after 2s
+aws_vpc_security_group_ingress_rule.internal["pgexp_s"]: Destroying... [id=sgr-0ad361dee93447961]
+aws_vpc_security_group_egress_rule.all["agent"]: Destruction complete after 2s
+aws_vpc_security_group_ingress_rule.internal["api"]: Destroying... [id=sgr-0390520a364c0b620]
+aws_vpc_security_group_ingress_rule.internal["node_a"]: Destruction complete after 2s
+aws_ecr_lifecycle_policy.app: Destroying... [id=dv-zangar-boranbai-5834/app]
+aws_vpc_security_group_ingress_rule.internal["node_s"]: Destruction complete after 2s
+aws_vpc_security_group_ingress_rule.nat_https: Destroying... [id=sgr-0a19e71ff16a0fabf]
+aws_vpc_security_group_ingress_rule.internal["pg_s"]: Destruction complete after 2s
+aws_vpc_security_group_ingress_rule.internal["ch_s"]: Destroying... [id=sgr-0aababa1a354c0738]
+module.files_bucket.aws_s3_bucket_ownership_controls.this: Destruction complete after 2s
+aws_vpc_security_group_ingress_rule.internal["kubelet_s"]: Destroying... [id=sgr-0ae67db075433d264]
+aws_vpc_security_group_ingress_rule.internal["pg_a"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["dbnode_a"]: Destroying... [id=sgr-0d943599cc5ff206e]
+aws_vpc_security_group_ingress_rule.internal["kubelet_a"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["dbnode_s"]: Destroying... [id=sgr-033c17eaa20515c7f]
+aws_vpc_security_group_ingress_rule.internal["pgexp_s"]: Destruction complete after 0s
+aws_eip.server: Destroying... [id=eipalloc-0b40e248fb94a04a1]
+aws_vpc_security_group_ingress_rule.internal["api"]: Destruction complete after 0s
+aws_cloudwatch_log_group.app: Destroying... [id=/dv-zangar-boranbai-5834/app]
+aws_vpc_security_group_ingress_rule.internal["ch_s"]: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.all["server"]: Destroying... [id=sgr-09eb56190517b8a90]
+aws_vpc_security_group_ingress_rule.nat_https: Destruction complete after 0s
+aws_secretsmanager_secret.app: Destroying... [id=arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/app-P9ffpq]
+aws_vpc_security_group_ingress_rule.internal["kubelet_s"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["ch_a"]: Destroying... [id=sgr-0c0a8aa43efb62b1f]
+aws_ecr_lifecycle_policy.app: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["pgexp_a"]: Destroying... [id=sgr-0dd671383872c2890]
+aws_vpc_security_group_ingress_rule.internal["dbnode_s"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["flannel_s"]: Destroying... [id=sgr-01ddb74b8d6308607]
+aws_vpc_security_group_ingress_rule.internal["dbnode_a"]: Destruction complete after 1s
+aws_instance.agent: Destroying... [id=i-043343a20294aed29]
+aws_vpc_security_group_egress_rule.all["server"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["flannel_a"]: Destroying... [id=sgr-00dc79487b8293d83]
+aws_vpc_security_group_ingress_rule.internal["ch_a"]: Destruction complete after 0s
+aws_s3_bucket_lifecycle_configuration.backups: Destroying... [id=dv-zangar-boranbai-5834-backups-758358555496]
+aws_secretsmanager_secret.app: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.internal["pgexp_a"]: Destruction complete after 0s
+module.files_bucket.aws_s3_bucket_versioning.this: Destroying... [id=dv-zangar-boranbai-5834-files-758358555496]
+aws_vpc_security_group_egress_rule.all["db"]: Destroying... [id=sgr-079b26df4af1b4598]
+aws_vpc_security_group_ingress_rule.internal["flannel_s"]: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.http: Destroying... [id=sgr-02646208ebf1045c9]
+aws_cloudwatch_log_group.app: Destruction complete after 1s
+module.backups_bucket.aws_s3_bucket_policy.this: Destroying... [id=dv-zangar-boranbai-5834-backups-758358555496]
+aws_vpc_security_group_ingress_rule.internal["flannel_a"]: Destruction complete after 0s
+module.backups_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Destroying... [id=dv-zangar-boranbai-5834-backups-758358555496]
+module.files_bucket.aws_s3_bucket_versioning.this: Destruction complete after 1s
+module.backups_bucket.aws_s3_bucket_ownership_controls.this: Destroying... [id=dv-zangar-boranbai-5834-backups-758358555496]
+aws_vpc_security_group_egress_rule.all["db"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.http: Destruction complete after 1s
+module.files_bucket.aws_s3_bucket_public_access_block.this: Destroying... [id=dv-zangar-boranbai-5834-files-758358555496]
+aws_ecr_repository.app: Destroying... [id=dv-zangar-boranbai-5834/app]
+aws_s3_bucket_lifecycle_configuration.backups: Destruction complete after 1s
+module.backups_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Destruction complete after 1s
+module.backups_bucket.aws_s3_bucket_policy.this: Destruction complete after 1s
+module.backups_bucket.aws_s3_bucket_public_access_block.this: Destroying... [id=dv-zangar-boranbai-5834-backups-758358555496]
+aws_ecr_repository.app: Destruction complete after 0s
+module.files_bucket.aws_s3_bucket_public_access_block.this: Destruction complete after 0s
+module.files_bucket.terraform_data.bucket: Destroying... [id=64935f3d-b66f-60bb-ccb1-d561414c2182]
+module.files_bucket.terraform_data.bucket: Provisioning with 'local-exec'...
+module.backups_bucket.aws_s3_bucket_ownership_controls.this: Destruction complete after 0s
+module.files_bucket.terraform_data.bucket (local-exec): Executing: ["python" "C:/Users/User/Desktop/DevOps/dv-zangar-boranbai-5834-campus-platform/infra/modules/lab_bucket/bucket.py" "destroy dv-zangar-boranbai-5834-files-758358555496 us-east-1"]
+module.backups_bucket.aws_s3_bucket_public_access_block.this: Destruction complete after 1s
+aws_eip.server: Destruction complete after 3s
+aws_vpc_endpoint.s3: Still destroying... [id=vpce-0e1b98e387de0654f, 00m10s elapsed]
+aws_instance.db: Still destroying... [id=i-09dd52e7b479e2fb0, 00m10s elapsed]
+aws_vpc_endpoint.s3: Destruction complete after 12s
+module.files_bucket.terraform_data.bucket (local-exec): deleted bucket dv-zangar-boranbai-5834-files-758358555496
+module.files_bucket.terraform_data.bucket: Destruction complete after 9s
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 00m10s elapsed]
+aws_instance.db: Still destroying... [id=i-09dd52e7b479e2fb0, 00m20s elapsed]
+aws_instance.db: Destruction complete after 22s
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 00m20s elapsed]
+module.backups_bucket.terraform_data.bucket: Destroying... [id=cfbcf2d7-ffcd-32fb-a417-6bdb9e890fa3]
+module.backups_bucket.terraform_data.bucket: Provisioning with 'local-exec'...
+aws_secretsmanager_secret.db: Destroying... [id=arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/db-taAnIs]
+aws_security_group.db: Destroying... [id=sg-04232bfc7419c3da8]
+module.backups_bucket.terraform_data.bucket (local-exec): Executing: ["python" "C:/Users/User/Desktop/DevOps/dv-zangar-boranbai-5834-campus-platform/infra/modules/lab_bucket/bucket.py" "destroy dv-zangar-boranbai-5834-backups-758358555496 us-east-1"]
+aws_secretsmanager_secret.db: Destruction complete after 0s
+aws_security_group.db: Destruction complete after 1s
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 00m30s elapsed]
+module.backups_bucket.terraform_data.bucket: Still destroying... [id=cfbcf2d7-ffcd-32fb-a417-6bdb9e890fa3, 00m10s elapsed]
+module.backups_bucket.terraform_data.bucket (local-exec): deleted bucket dv-zangar-boranbai-5834-backups-758358555496
+module.backups_bucket.terraform_data.bucket: Destruction complete after 11s
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 00m40s elapsed]
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 00m50s elapsed]
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 01m00s elapsed]
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 01m10s elapsed]
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 01m20s elapsed]
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 01m30s elapsed]
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 01m40s elapsed]
+aws_instance.agent: Still destroying... [id=i-043343a20294aed29, 01m50s elapsed]
+aws_instance.agent: Destruction complete after 1m53s
+aws_route_table_association.private: Destroying... [id=rtbassoc-0fdcc149dcfdaa2d8]
+aws_security_group.agent: Destroying... [id=sg-086226b5252831f82]
+aws_route.private_nat: Destroying... [id=r-rtb-0dbecb57a9150aff51080289494]
+aws_route_table_association.private: Destruction complete after 1s
+aws_security_group.agent: Destruction complete after 2s
+aws_route.private_nat: Destruction complete after 2s
+aws_route_table.private: Destroying... [id=rtb-0dbecb57a9150aff5]
+aws_instance.server: Destroying... [id=i-024d7eff8aaf3381f]
+aws_route_table.private: Destruction complete after 1s
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 00m10s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 00m20s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 00m30s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 00m40s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 00m50s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 01m00s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 01m10s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 01m20s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 01m30s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 01m40s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 01m50s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 02m00s elapsed]
+aws_instance.server: Still destroying... [id=i-024d7eff8aaf3381f, 02m10s elapsed]
+aws_instance.server: Destruction complete after 2m14s
+aws_route_table_association.public: Destroying... [id=rtbassoc-0e4dfca08759a2701]
+aws_secretsmanager_secret.k3s_token: Destroying... [id=arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/k3s-token-UmwrUy]
+aws_subnet.private: Destroying... [id=subnet-0534658a8b355f2bf]
+aws_route.public_internet: Destroying... [id=r-rtb-0ac212f08cc4264f41080289494]
+aws_security_group.server: Destroying... [id=sg-063c06a9850591d78]
+aws_route_table_association.public: Destruction complete after 1s
+aws_subnet.public: Destroying... [id=subnet-03ed9ed405b22768a]
+aws_secretsmanager_secret.k3s_token: Destruction complete after 2s
+aws_route.public_internet: Destruction complete after 2s
+aws_internet_gateway.main: Destroying... [id=igw-0518489f706c8dbf6]
+aws_route_table.public: Destroying... [id=rtb-0ac212f08cc4264f4]
+aws_subnet.private: Destruction complete after 2s
+aws_security_group.server: Destruction complete after 2s
+aws_subnet.public: Destruction complete after 1s
+aws_internet_gateway.main: Destruction complete after 1s
+aws_route_table.public: Destruction complete after 1s
+aws_vpc.main: Destroying... [id=vpc-0a6a74126c4d17094]
+aws_vpc.main: Destruction complete after 1s
+Releasing state lock. This may take a few moments...
+Destroy complete! Resources: 57 destroyed.
+finished 2026-12-18 14:43:29Z
