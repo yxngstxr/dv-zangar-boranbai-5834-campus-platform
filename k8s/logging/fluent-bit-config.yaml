@@ -1,0 +1,37 @@
+service:
+  flush: 5
+  log_level: info
+  http_server: on
+  http_listen: 0.0.0.0
+  http_port: 2020
+  health_check: on
+  parsers_file: /fluent-bit/etc/parsers.yaml
+
+pipeline:
+  inputs:
+    - name: tail
+      path: /var/log/containers/*_library_app-*.log
+      tag: kube.*
+      parser: cri
+      db: /var/lib/fluent-bit/tail.db
+      mem_buf_limit: 5MB
+      skip_long_lines: on
+      refresh_interval: 10
+
+  filters:
+    # the application writes one JSON object per line: lift its fields to the top level
+    - name: parser
+      match: kube.*
+      key_name: log
+      parser: app_json
+      reserve_data: on
+      preserve_key: off
+
+  outputs:
+    - name: cloudwatch_logs
+      match: kube.*
+      region: us-east-1
+      log_group_name: /dv-zangar-boranbai-5834/app
+      log_stream_prefix: pod-
+      auto_create_group: off
+      retry_limit: 5

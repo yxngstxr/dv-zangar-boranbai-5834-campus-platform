@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Logging: Fluent Bit DaemonSet sends the application logs to CloudWatch Logs (7 days), `ops/log-query.sh` finds a request by id.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

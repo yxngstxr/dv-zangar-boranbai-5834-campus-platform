@@ -55,3 +55,9 @@ variable "password_min_length" {
   type        = number
   default     = 13
 }
+
+variable "log_retention_days" {
+  description = "How long CloudWatch keeps the application logs"
+  type        = number
+  default     = 7
+}

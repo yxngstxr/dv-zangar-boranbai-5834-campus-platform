@@ -59,3 +59,7 @@ output "db_private_ip" {
   description = "Database address inside the VPC"
   value       = aws_instance.db.private_ip
 }
+
+output "app_log_group" {
+  value = aws_cloudwatch_log_group.app.name
+}

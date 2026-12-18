@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: logging
+  labels:
+    # Fluent Bit reads the node's /var/log, so this namespace cannot be "restricted"
+    pod-security.kubernetes.io/enforce: privileged

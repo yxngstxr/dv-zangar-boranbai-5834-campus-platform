@@ -167,3 +167,15 @@ Register it after every `terraform apply` with `bash ops/register-runner.sh <tok
 
 Rollback: Actions -> rollback -> Run workflow -> image tag, or from a terminal
 `bash ops/rollback.sh` (previous revision) / `bash ops/rollback.sh <tag>`.
+
+## Logs
+
+The application writes JSON lines (with a `request_id` that is also returned in the
+`X-Request-Id` response header). Fluent Bit ships them to CloudWatch Logs, group
+`/dv-zangar-boranbai-5834/app`, retention 7 days.
+
+```bash
+bash ops/deploy-logging.sh                 # Fluent Bit (the log group comes from Terraform)
+curl -i -H 'X-Request-ID: demo-1' http://<server address>/api/items
+bash ops/log-query.sh demo-1               # Logs Insights query by request_id
+```
