@@ -18,9 +18,9 @@ two weeks; the project used it for a few days and destroys it at the end.
 
 What keeps it cheap:
 
-- No NAT Gateway (33 USD per month): the k3s server does NAT for the private subnet (ADR 0002).
+- No NAT Gateway (33 USD per month): the k3s server does NAT for the private subnet (ADR 0007).
 - No load balancer and no managed database: Traefik on the server, PostgreSQL on a VM.
 - Private subnet traffic to S3 goes through a free gateway endpoint.
 - Logs are kept 7 days, backups 30 days, Prometheus 3 days.
 
-Calculator link: CALCULATOR_LINK
+Calculator link: https://calculator.aws/#/estimate?id=5b4b6a665e45b404058dd10b4667cfc7a5d05c15

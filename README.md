@@ -4,7 +4,7 @@ CSS4003 DevOps 2 final project by Zangar Boranbai (s23067958): a library catalog
 (FastAPI) and the platform that runs it in production on AWS (Learner Lab). Built from the
 [course template](https://github.com/weeebdev-edu/css4003-final-project).
 
-Demo video (3–5 min): **VIDEO_LINK** · Live URL while the lab runs: `http://44.214.56.223`
+Demo video (3–5 min): **VIDEO_LINK** · Live URL while the lab runs: `http://107.21.225.84`
 (Grafana at `/grafana`) · Report: `docs/report.pdf`
 
 Each item is a book: `title`, `author`, `description`, and an optional attachment.
@@ -118,6 +118,7 @@ terraform -chdir=infra plan                                # must say: No change
 | [0004](docs/adr/0004-cd-with-a-self-hosted-runner.md) | CD with a self-hosted runner and the instance role |
 | [0005](docs/adr/0005-prometheus-and-grafana-in-the-cluster.md) | Prometheus and Grafana in the cluster |
 | [0006](docs/adr/0006-logs-to-cloudwatch-with-fluent-bit.md) | Fluent Bit to CloudWatch Logs |
+| [0007](docs/adr/0007-nat-on-the-server-instead-of-a-nat-gateway.md) | NAT on the k3s server instead of a NAT Gateway |
 
 ## Cost
 

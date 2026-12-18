@@ -1,0 +1,1525 @@
+started 2026-12-18 13:59:01Z
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_caller_identity.current: Read complete after 1s [id=758358555496]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+Terraform will perform the following actions:
+  # aws_cloudwatch_log_group.app will be created
+  + resource "aws_cloudwatch_log_group" "app" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/dv-zangar-boranbai-5834/app"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 7
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_ecr_lifecycle_policy.app will be created
+  + resource "aws_ecr_lifecycle_policy" "app" {
+      + id          = (known after apply)
+      + policy      = jsonencode(
+            {
+              + rules = [
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Keep the last 20 images"
+                      + rulePriority = 1
+                      + selection    = {
+                          + countNumber = 20
+                          + countType   = "imageCountMoreThan"
+                          + tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        )
+      + region      = "us-east-1"
+      + registry_id = (known after apply)
+      + repository  = "dv-zangar-boranbai-5834/app"
+    }
+  # aws_ecr_repository.app will be created
+  + resource "aws_ecr_repository" "app" {
+      + arn                  = (known after apply)
+      + force_delete         = true
+      + id                   = (known after apply)
+      + image_tag_mutability = "IMMUTABLE"
+      + name                 = "dv-zangar-boranbai-5834/app"
+      + region               = "us-east-1"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+  # aws_eip.server will be created
+  + resource "aws_eip" "server" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-east-1"
+      + tags                 = {
+          + "Name" = "dv-zangar-boranbai-5834-server-ip"
+        }
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-server-ip"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_instance.agent will be created
+  + resource "aws_instance" "agent" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.medium"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "dv-zangar-boranbai-5834-k3s-agent"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-k3s-agent"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            # k3s agent in the private subnet. Joins the server at first boot.
+            set -euo pipefail
+            exec > >(tee -a /var/log/bootstrap.log) 2>&1
+            echo "bootstrap start $(date -Is)"
+            REGION="us-east-1"
+            K3S_SECRET_ID="dv-zangar-boranbai-5834/k3s-token"
+            # ---- common setup of every VM (Amazon Linux 2023) ----
+            export HOME=/root
+            # Administration only through SSM Session Manager: no SSH daemon.
+            systemctl disable --now sshd.service || true
+            systemctl mask sshd.service || true
+            # The private VMs reach the internet through the server VM, which may still be booting.
+            for i in $(seq 1 90); do
+              curl -fsS -m 5 -o /dev/null https://checkip.amazonaws.com && break
+              echo "waiting for internet access ($i)"
+              sleep 10
+            done
+            # Automatic security updates.
+            dnf -y install dnf-automatic jq
+            sed -i 's/^upgrade_type.*/upgrade_type = security/; s/^apply_updates.*/apply_updates = yes/' /etc/dnf/automatic.conf
+            systemctl enable --now dnf-automatic.timer
+            # ---- common setup of both k3s nodes ----
+            # kubelet pulls images from ECR with the instance role: no registry password anywhere.
+            mkdir -p /var/lib/rancher/credentialprovider/bin
+            curl -fsSL -o /var/lib/rancher/credentialprovider/bin/ecr-credential-provider \
+              "https://storage.googleapis.com/k8s-artifacts-prod/binaries/cloud-provider-aws/v1.31.0/linux/amd64/ecr-credential-provider-linux-amd64"
+            chmod 0755 /var/lib/rancher/credentialprovider/bin/ecr-credential-provider
+            cat > /var/lib/rancher/credentialprovider/config.yaml <<'CFG'
+            apiVersion: kubelet.config.k8s.io/v1
+            kind: CredentialProviderConfig
+            providers:
+              - name: ecr-credential-provider
+                matchImages:
+                  - "*.dkr.ecr.*.amazonaws.com"
+                defaultCacheDuration: "6h"
+                apiVersion: credentialprovider.kubelet.k8s.io/v1
+            CFG
+            TOKEN=$(curl -sX PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+            NODE_IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/local-ipv4)
+            get_k3s_token() {
+              aws secretsmanager get-secret-value --region "$REGION" --secret-id "$K3S_SECRET_ID" \
+                --query SecretString --output text 2>/dev/null
+            }
+            for i in $(seq 1 90); do
+              K3S_TOKEN=$(get_k3s_token || true)
+              if [ -n "$K3S_TOKEN" ] && curl -sk -o /dev/null -m 5 "https://10.66.0.10:6443/ping"; then break; fi
+              echo "waiting for the k3s server ($i)"
+              sleep 10
+            done
+            export K3S_TOKEN
+            curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="v1.37.3+k3s1" K3S_URL="https://10.66.0.10:6443" sh -s - agent \
+              --node-ip "$NODE_IP"
+            echo "bootstrap done $(date -Is)"
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+      + capacity_reservation_specification (known after apply)
+      + cpu_options (known after apply)
+      + ebs_block_device (known after apply)
+      + enclave_options (known after apply)
+      + ephemeral_block_device (known after apply)
+      + instance_market_options (known after apply)
+      + maintenance_options (known after apply)
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+      + network_interface (known after apply)
+      + primary_network_interface (known after apply)
+      + private_dns_name_options (known after apply)
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 30
+          + volume_type           = "gp3"
+        }
+      + secondary_network_interface (known after apply)
+    }
+  # aws_instance.db will be created
+  + resource "aws_instance" "db" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.medium"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.66.10.20"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "dv-zangar-boranbai-5834-db"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-db"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+      + capacity_reservation_specification (known after apply)
+      + cpu_options (known after apply)
+      + ebs_block_device (known after apply)
+      + enclave_options (known after apply)
+      + ephemeral_block_device (known after apply)
+      + instance_market_options (known after apply)
+      + maintenance_options (known after apply)
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+      + network_interface (known after apply)
+      + primary_network_interface (known after apply)
+      + private_dns_name_options (known after apply)
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 30
+          + volume_type           = "gp3"
+        }
+      + secondary_network_interface (known after apply)
+    }
+  # aws_instance.server will be created
+  + resource "aws_instance" "server" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.medium"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.66.0.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = false
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "dv-zangar-boranbai-5834-k3s-server"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-k3s-server"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            # k3s server + NAT for the private subnet. No secrets in this file.
+            set -euo pipefail
+            exec > >(tee -a /var/log/bootstrap.log) 2>&1
+            echo "bootstrap start $(date -Is)"
+            REGION="us-east-1"
+            K3S_SECRET_ID="dv-zangar-boranbai-5834/k3s-token"
+            # NAT first: the agent and database VMs wait for it. A systemd unit restores the
+            # rules after every reboot (the lab stops the VMs when a session ends).
+            dnf -y install iptables-nft
+            echo "net.ipv4.ip_forward = 1" > /etc/sysctl.d/90-nat.conf
+            sysctl -p /etc/sysctl.d/90-nat.conf
+            cat > /usr/local/sbin/nat-rules <<'NAT'
+            #!/bin/sh
+            set -e
+            add() { table=$1; chain=$2; shift 2; iptables -t "$table" -C "$chain" "$@" 2>/dev/null || iptables -t "$table" -I "$chain" "$@"; }
+            add nat POSTROUTING -s 10.66.10.0/24 ! -d 10.66.0.0/16 -j MASQUERADE
+            add filter FORWARD -s 10.66.10.0/24 -j ACCEPT
+            add filter FORWARD -d 10.66.10.0/24 -j ACCEPT
+            NAT
+            chmod 0755 /usr/local/sbin/nat-rules
+            cat > /etc/systemd/system/nat-rules.service <<'UNIT'
+            [Unit]
+            Description=NAT for the private subnet
+            After=network-online.target k3s.service
+            Wants=network-online.target
+            [Service]
+            Type=oneshot
+            RemainAfterExit=yes
+            ExecStart=/usr/local/sbin/nat-rules
+            [Install]
+            WantedBy=multi-user.target
+            UNIT
+            systemctl daemon-reload
+            systemctl enable --now nat-rules.service
+            # ---- common setup of every VM (Amazon Linux 2023) ----
+            export HOME=/root
+            # Administration only through SSM Session Manager: no SSH daemon.
+            systemctl disable --now sshd.service || true
+            systemctl mask sshd.service || true
+            # The private VMs reach the internet through the server VM, which may still be booting.
+            for i in $(seq 1 90); do
+              curl -fsS -m 5 -o /dev/null https://checkip.amazonaws.com && break
+              echo "waiting for internet access ($i)"
+              sleep 10
+            done
+            # Automatic security updates.
+            dnf -y install dnf-automatic jq
+            sed -i 's/^upgrade_type.*/upgrade_type = security/; s/^apply_updates.*/apply_updates = yes/' /etc/dnf/automatic.conf
+            systemctl enable --now dnf-automatic.timer
+            # ---- common setup of both k3s nodes ----
+            # kubelet pulls images from ECR with the instance role: no registry password anywhere.
+            mkdir -p /var/lib/rancher/credentialprovider/bin
+            curl -fsSL -o /var/lib/rancher/credentialprovider/bin/ecr-credential-provider \
+              "https://storage.googleapis.com/k8s-artifacts-prod/binaries/cloud-provider-aws/v1.31.0/linux/amd64/ecr-credential-provider-linux-amd64"
+            chmod 0755 /var/lib/rancher/credentialprovider/bin/ecr-credential-provider
+            cat > /var/lib/rancher/credentialprovider/config.yaml <<'CFG'
+            apiVersion: kubelet.config.k8s.io/v1
+            kind: CredentialProviderConfig
+            providers:
+              - name: ecr-credential-provider
+                matchImages:
+                  - "*.dkr.ecr.*.amazonaws.com"
+                defaultCacheDuration: "6h"
+                apiVersion: credentialprovider.kubelet.k8s.io/v1
+            CFG
+            TOKEN=$(curl -sX PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+            NODE_IP=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/local-ipv4)
+            get_k3s_token() {
+              aws secretsmanager get-secret-value --region "$REGION" --secret-id "$K3S_SECRET_ID" \
+                --query SecretString --output text 2>/dev/null
+            }
+            # The join token is generated once and kept in Secrets Manager.
+            K3S_TOKEN=$(get_k3s_token || true)
+            if [ -z "$K3S_TOKEN" ]; then
+              K3S_TOKEN=$(openssl rand -hex 32)
+              aws secretsmanager put-secret-value --region "$REGION" --secret-id "$K3S_SECRET_ID" \
+                --secret-string "$K3S_TOKEN" >/dev/null
+            fi
+            export K3S_TOKEN
+            curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="v1.37.3+k3s1" sh -s - server \
+              --node-ip "$NODE_IP" --tls-san "$NODE_IP" \
+              --secrets-encryption --write-kubeconfig-mode 0600
+            systemctl restart nat-rules.service
+            echo "bootstrap done $(date -Is)"
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+      + capacity_reservation_specification (known after apply)
+      + cpu_options (known after apply)
+      + ebs_block_device (known after apply)
+      + enclave_options (known after apply)
+      + ephemeral_block_device (known after apply)
+      + instance_market_options (known after apply)
+      + maintenance_options (known after apply)
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+      + network_interface (known after apply)
+      + primary_network_interface (known after apply)
+      + private_dns_name_options (known after apply)
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 30
+          + volume_type           = "gp3"
+        }
+      + secondary_network_interface (known after apply)
+    }
+  # aws_internet_gateway.main will be created
+  + resource "aws_internet_gateway" "main" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Name" = "dv-zangar-boranbai-5834-igw"
+        }
+      + tags_all = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-igw"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id   = (known after apply)
+    }
+  # aws_route.private_nat will be created
+  + resource "aws_route" "private_nat" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+  # aws_route.public_internet will be created
+  + resource "aws_route" "public_internet" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+  # aws_route_table.private will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "dv-zangar-boranbai-5834-private-rt"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-private-rt"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id           = (known after apply)
+    }
+  # aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "dv-zangar-boranbai-5834-public-rt"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-public-rt"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id           = (known after apply)
+    }
+  # aws_route_table_association.private will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+  # aws_route_table_association.public will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+  # aws_s3_bucket_lifecycle_configuration.backups will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "backups" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + region                                 = "us-east-1"
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+      + rule {
+          + id     = "expire-backups"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+          + abort_incomplete_multipart_upload {
+              + days_after_initiation = 7
+            }
+          + expiration {
+              + days                         = 30
+              + expired_object_delete_marker = false
+            }
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+          + noncurrent_version_expiration {
+              + noncurrent_days = 30
+            }
+        }
+    }
+  # aws_secretsmanager_secret.app will be created
+  + resource "aws_secretsmanager_secret" "app" {
+      + arn                            = (known after apply)
+      + description                    = "Application secrets (SECRET_KEY)"
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "dv-zangar-boranbai-5834/app"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 0
+      + region                         = "us-east-1"
+      + tags_all                       = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_secretsmanager_secret.db will be created
+  + resource "aws_secretsmanager_secret" "db" {
+      + arn                            = (known after apply)
+      + description                    = "Database passwords (superuser, admin, app_rw, app_ro, ClickHouse)"
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "dv-zangar-boranbai-5834/db"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 0
+      + region                         = "us-east-1"
+      + tags_all                       = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_secretsmanager_secret.k3s_token will be created
+  + resource "aws_secretsmanager_secret" "k3s_token" {
+      + arn                            = (known after apply)
+      + description                    = "k3s cluster join token"
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "dv-zangar-boranbai-5834/k3s-token"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 0
+      + region                         = "us-east-1"
+      + tags_all                       = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_security_group.agent will be created
+  + resource "aws_security_group" "agent" {
+      + arn                    = (known after apply)
+      + description            = "k3s agent in the private subnet"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "dv-zangar-boranbai-5834-agent"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "dv-zangar-boranbai-5834-agent"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-agent"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id                 = (known after apply)
+    }
+  # aws_security_group.db will be created
+  + resource "aws_security_group" "db" {
+      + arn                    = (known after apply)
+      + description            = "PostgreSQL and ClickHouse, reachable only from the cluster nodes"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "dv-zangar-boranbai-5834-db"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "dv-zangar-boranbai-5834-db"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-db"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id                 = (known after apply)
+    }
+  # aws_security_group.server will be created
+  + resource "aws_security_group" "server" {
+      + arn                    = (known after apply)
+      + description            = "k3s server: ingress from the internet, NAT for the private subnet"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "dv-zangar-boranbai-5834-server"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "dv-zangar-boranbai-5834-server"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-server"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id                 = (known after apply)
+    }
+  # aws_subnet.private will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.66.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "dv-zangar-boranbai-5834-private"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-private"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+  # aws_subnet.public will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.66.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "dv-zangar-boranbai-5834-public"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-public"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+  # aws_vpc.main will be created
+  + resource "aws_vpc" "main" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.66.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Name" = "dv-zangar-boranbai-5834-vpc"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-vpc"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "dv-zangar-boranbai-5834-s3-endpoint"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-zangar-boranbai-5834-s3-endpoint"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = (known after apply)
+      + dns_options (known after apply)
+      + subnet_configuration (known after apply)
+    }
+  # aws_vpc_security_group_egress_rule.all["agent"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Outbound"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_vpc_security_group_egress_rule.all["db"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Outbound"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_vpc_security_group_egress_rule.all["server"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Outbound"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+    }
+  # aws_vpc_security_group_ingress_rule.http will be created
+  + resource "aws_vpc_security_group_ingress_rule" "http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Traefik ingress"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                = 80
+    }
+  # aws_vpc_security_group_ingress_rule.internal["api"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "k3s API"
+      + from_port                    = 6443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 6443
+    }
+  # aws_vpc_security_group_ingress_rule.internal["ch_a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "ClickHouse HTTP"
+      + from_port                    = 8123
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 8123
+    }
+  # aws_vpc_security_group_ingress_rule.internal["ch_s"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "ClickHouse HTTP"
+      + from_port                    = 8123
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 8123
+    }
+  # aws_vpc_security_group_ingress_rule.internal["dbnode_a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "node metrics"
+      + from_port                    = 9100
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 9100
+    }
+  # aws_vpc_security_group_ingress_rule.internal["dbnode_s"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "node metrics"
+      + from_port                    = 9100
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 9100
+    }
+  # aws_vpc_security_group_ingress_rule.internal["flannel_a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "pod network"
+      + from_port                    = 8472
+      + id                           = (known after apply)
+      + ip_protocol                  = "udp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 8472
+    }
+  # aws_vpc_security_group_ingress_rule.internal["flannel_s"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "pod network"
+      + from_port                    = 8472
+      + id                           = (known after apply)
+      + ip_protocol                  = "udp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 8472
+    }
+  # aws_vpc_security_group_ingress_rule.internal["kubelet_a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "kubelet"
+      + from_port                    = 10250
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 10250
+    }
+  # aws_vpc_security_group_ingress_rule.internal["kubelet_s"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "kubelet"
+      + from_port                    = 10250
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 10250
+    }
+  # aws_vpc_security_group_ingress_rule.internal["node_a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "node metrics"
+      + from_port                    = 9100
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 9100
+    }
+  # aws_vpc_security_group_ingress_rule.internal["node_s"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "node metrics"
+      + from_port                    = 9100
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 9100
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pg_a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 5432
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pg_s"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 5432
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pgexp_a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL metrics"
+      + from_port                    = 9187
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 9187
+    }
+  # aws_vpc_security_group_ingress_rule.internal["pgexp_s"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "internal" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL metrics"
+      + from_port                    = 9187
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                      = 9187
+    }
+  # aws_vpc_security_group_ingress_rule.nat_https will be created
+  + resource "aws_vpc_security_group_ingress_rule" "nat_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.66.10.0/24"
+      + description            = "Outbound HTTPS of the private subnet through this NAT"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-zangar-boranbai-5834"
+        }
+      + to_port                = 443
+    }
+  # module.backups_bucket.aws_s3_bucket_ownership_controls.this will be created
+  + resource "aws_s3_bucket_ownership_controls" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+      + rule {
+          + object_ownership = "BucketOwnerEnforced"
+        }
+    }
+  # module.backups_bucket.aws_s3_bucket_policy.this will be created
+  + resource "aws_s3_bucket_policy" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "s3:*"
+                      + Condition = {
+                          + Bool = {
+                              + "aws:SecureTransport" = "false"
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Principal = "*"
+                      + Resource  = [
+                          + "arn:aws:s3:::dv-zangar-boranbai-5834-backups-758358555496",
+                          + "arn:aws:s3:::dv-zangar-boranbai-5834-backups-758358555496/*",
+                        ]
+                      + Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region = "us-east-1"
+    }
+  # module.backups_bucket.aws_s3_bucket_public_access_block.this will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+  # module.backups_bucket.aws_s3_bucket_server_side_encryption_configuration.this will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = true
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+  # module.backups_bucket.aws_s3_bucket_versioning.this will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+  # module.backups_bucket.terraform_data.bucket will be created
+  + resource "terraform_data" "bucket" {
+      + id     = (known after apply)
+      + input  = {
+          + name   = "dv-zangar-boranbai-5834-backups-758358555496"
+          + region = "us-east-1"
+        }
+      + output = (known after apply)
+    }
+  # module.files_bucket.aws_s3_bucket_ownership_controls.this will be created
+  + resource "aws_s3_bucket_ownership_controls" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+      + rule {
+          + object_ownership = "BucketOwnerEnforced"
+        }
+    }
+  # module.files_bucket.aws_s3_bucket_policy.this will be created
+  + resource "aws_s3_bucket_policy" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "s3:*"
+                      + Condition = {
+                          + Bool = {
+                              + "aws:SecureTransport" = "false"
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Principal = "*"
+                      + Resource  = [
+                          + "arn:aws:s3:::dv-zangar-boranbai-5834-files-758358555496",
+                          + "arn:aws:s3:::dv-zangar-boranbai-5834-files-758358555496/*",
+                        ]
+                      + Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + region = "us-east-1"
+    }
+  # module.files_bucket.aws_s3_bucket_public_access_block.this will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "us-east-1"
+      + restrict_public_buckets = true
+    }
+  # module.files_bucket.aws_s3_bucket_server_side_encryption_configuration.this will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = true
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+  # module.files_bucket.aws_s3_bucket_versioning.this will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "us-east-1"
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+  # module.files_bucket.terraform_data.bucket will be created
+  + resource "terraform_data" "bucket" {
+      + id     = (known after apply)
+      + input  = {
+          + name   = "dv-zangar-boranbai-5834-files-758358555496"
+          + region = "us-east-1"
+        }
+      + output = (known after apply)
+    }
+Plan: 57 to add, 0 to change, 0 to destroy.
+Changes to Outputs:
+  + app_log_group      = "/dv-zangar-boranbai-5834/app"
+  + app_url            = (known after apply)
+  + backups_bucket     = (known after apply)
+  + db_private_ip      = "10.66.10.20"
+  + ecr_repository_url = (known after apply)
+  + files_bucket       = (known after apply)
+  + instances          = {
+      + agent  = (known after apply)
+      + db     = (known after apply)
+      + server = (known after apply)
+    }
+  + secret_names       = [
+      + "dv-zangar-boranbai-5834/db",
+      + "dv-zangar-boranbai-5834/app",
+    ]
+  + security_groups    = {
+      + agent  = (known after apply)
+      + db     = (known after apply)
+      + server = (known after apply)
+    }
+  + subnets            = {
+      + private = "10.66.10.0/24"
+      + public  = "10.66.0.0/24"
+    }
+  + vpc_cidr           = "10.66.0.0/16"
+  + vpc_id             = (known after apply)
+module.files_bucket.terraform_data.bucket: Creating...
+module.backups_bucket.terraform_data.bucket: Creating...
+module.backups_bucket.terraform_data.bucket: Provisioning with 'local-exec'...
+module.files_bucket.terraform_data.bucket: Provisioning with 'local-exec'...
+module.files_bucket.terraform_data.bucket (local-exec): Executing: ["python" "C:/Users/User/Desktop/DevOps/dv-zangar-boranbai-5834-campus-platform/infra/modules/lab_bucket/bucket.py" "create dv-zangar-boranbai-5834-files-758358555496 us-east-1 ManagedBy=terraform Project=dv-zangar-boranbai-5834"]
+module.backups_bucket.terraform_data.bucket (local-exec): Executing: ["python" "C:/Users/User/Desktop/DevOps/dv-zangar-boranbai-5834-campus-platform/infra/modules/lab_bucket/bucket.py" "create dv-zangar-boranbai-5834-backups-758358555496 us-east-1 ManagedBy=terraform Project=dv-zangar-boranbai-5834"]
+aws_secretsmanager_secret.app: Creating...
+aws_secretsmanager_secret.k3s_token: Creating...
+aws_ecr_repository.app: Creating...
+aws_secretsmanager_secret.db: Creating...
+aws_cloudwatch_log_group.app: Creating...
+aws_vpc.main: Creating...
+aws_ecr_repository.app: Creation complete after 2s [id=dv-zangar-boranbai-5834/app]
+aws_ecr_lifecycle_policy.app: Creating...
+aws_secretsmanager_secret.k3s_token: Creation complete after 2s [id=arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/k3s-token-UmwrUy]
+aws_secretsmanager_secret.app: Creation complete after 2s [id=arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/app-P9ffpq]
+aws_secretsmanager_secret.db: Creation complete after 2s [id=arn:aws:secretsmanager:us-east-1:758358555496:secret:dv-zangar-boranbai-5834/db-taAnIs]
+aws_cloudwatch_log_group.app: Creation complete after 2s [id=/dv-zangar-boranbai-5834/app]
+aws_ecr_lifecycle_policy.app: Creation complete after 0s [id=dv-zangar-boranbai-5834/app]
+aws_vpc.main: Creation complete after 5s [id=vpc-0a6a74126c4d17094]
+aws_internet_gateway.main: Creating...
+aws_route_table.public: Creating...
+aws_route_table.private: Creating...
+aws_security_group.server: Creating...
+aws_subnet.private: Creating...
+aws_security_group.agent: Creating...
+aws_security_group.db: Creating...
+aws_subnet.public: Creating...
+aws_internet_gateway.main: Creation complete after 2s [id=igw-0518489f706c8dbf6]
+aws_subnet.private: Creation complete after 2s [id=subnet-0534658a8b355f2bf]
+aws_route_table.public: Creation complete after 2s [id=rtb-0ac212f08cc4264f4]
+aws_route.public_internet: Creating...
+aws_route_table.private: Creation complete after 2s [id=rtb-0dbecb57a9150aff5]
+aws_route_table_association.private: Creating...
+aws_vpc_endpoint.s3: Creating...
+aws_route_table_association.private: Creation complete after 1s [id=rtbassoc-0fdcc149dcfdaa2d8]
+aws_route.public_internet: Creation complete after 2s [id=r-rtb-0ac212f08cc4264f41080289494]
+aws_security_group.db: Creation complete after 4s [id=sg-04232bfc7419c3da8]
+aws_security_group.agent: Creation complete after 4s [id=sg-086226b5252831f82]
+aws_security_group.server: Creation complete after 4s [id=sg-063c06a9850591d78]
+aws_vpc_security_group_egress_rule.all["db"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["dbnode_s"]: Creating...
+aws_vpc_security_group_ingress_rule.nat_https: Creating...
+aws_vpc_security_group_egress_rule.all["agent"]: Creating...
+aws_vpc_security_group_ingress_rule.http: Creating...
+aws_vpc_security_group_ingress_rule.internal["flannel_s"]: Creating...
+aws_vpc_security_group_ingress_rule.http: Creation complete after 1s [id=sgr-02646208ebf1045c9]
+aws_vpc_security_group_ingress_rule.internal["pg_a"]: Creating...
+aws_vpc_security_group_egress_rule.all["agent"]: Creation complete after 1s [id=sgr-09dae64e37b13d1b7]
+aws_vpc_security_group_egress_rule.all["server"]: Creating...
+aws_vpc_security_group_ingress_rule.nat_https: Creation complete after 1s [id=sgr-0a19e71ff16a0fabf]
+aws_vpc_security_group_ingress_rule.internal["kubelet_s"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["dbnode_s"]: Creation complete after 1s [id=sgr-033c17eaa20515c7f]
+aws_vpc_security_group_ingress_rule.internal["ch_s"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["flannel_s"]: Creation complete after 1s [id=sgr-01ddb74b8d6308607]
+aws_vpc_security_group_ingress_rule.internal["node_a"]: Creating...
+aws_vpc_security_group_egress_rule.all["db"]: Creation complete after 1s [id=sgr-079b26df4af1b4598]
+aws_vpc_security_group_ingress_rule.internal["node_s"]: Creating...
+module.backups_bucket.terraform_data.bucket (local-exec): created bucket dv-zangar-boranbai-5834-backups-758358555496
+module.files_bucket.terraform_data.bucket: Still creating... [00m10s elapsed]
+module.backups_bucket.terraform_data.bucket: Still creating... [00m10s elapsed]
+module.backups_bucket.terraform_data.bucket: Creation complete after 10s [id=cfbcf2d7-ffcd-32fb-a417-6bdb9e890fa3]
+aws_vpc_security_group_ingress_rule.internal["dbnode_a"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["pg_a"]: Creation complete after 0s [id=sgr-02a9547eb96bc8a5d]
+aws_vpc_security_group_ingress_rule.internal["pg_s"]: Creating...
+aws_vpc_security_group_egress_rule.all["server"]: Creation complete after 0s [id=sgr-09eb56190517b8a90]
+aws_vpc_security_group_ingress_rule.internal["pgexp_s"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["ch_s"]: Creation complete after 1s [id=sgr-0aababa1a354c0738]
+aws_vpc_security_group_ingress_rule.internal["ch_a"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["kubelet_s"]: Creation complete after 1s [id=sgr-0ae67db075433d264]
+aws_vpc_security_group_ingress_rule.internal["flannel_a"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["node_a"]: Creation complete after 1s [id=sgr-044a21e7da5675f91]
+aws_vpc_security_group_ingress_rule.internal["pgexp_a"]: Creating...
+module.files_bucket.terraform_data.bucket (local-exec): created bucket dv-zangar-boranbai-5834-files-758358555496
+module.files_bucket.terraform_data.bucket: Creation complete after 11s [id=64935f3d-b66f-60bb-ccb1-d561414c2182]
+aws_vpc_security_group_ingress_rule.internal["kubelet_a"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["node_s"]: Creation complete after 1s [id=sgr-064164c469971e0aa]
+aws_vpc_security_group_ingress_rule.internal["api"]: Creating...
+aws_vpc_security_group_ingress_rule.internal["dbnode_a"]: Creation complete after 1s [id=sgr-0d943599cc5ff206e]
+module.backups_bucket.aws_s3_bucket_public_access_block.this: Creating...
+aws_vpc_security_group_ingress_rule.internal["ch_a"]: Creation complete after 0s [id=sgr-0c0a8aa43efb62b1f]
+module.backups_bucket.aws_s3_bucket_versioning.this: Creating...
+aws_vpc_security_group_ingress_rule.internal["flannel_a"]: Creation complete after 0s [id=sgr-00dc79487b8293d83]
+module.backups_bucket.aws_s3_bucket_ownership_controls.this: Creating...
+aws_vpc_security_group_ingress_rule.internal["pgexp_s"]: Creation complete after 1s [id=sgr-0ad361dee93447961]
+module.backups_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Creating...
+aws_vpc_security_group_ingress_rule.internal["pg_s"]: Creation complete after 1s [id=sgr-091adf28ba25445ba]
+module.files_bucket.aws_s3_bucket_versioning.this: Creating...
+aws_vpc_security_group_ingress_rule.internal["pgexp_a"]: Creation complete after 0s [id=sgr-0dd671383872c2890]
+module.files_bucket.aws_s3_bucket_public_access_block.this: Creating...
+aws_vpc_security_group_ingress_rule.internal["api"]: Creation complete after 1s [id=sgr-0390520a364c0b620]
+module.files_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Creating...
+aws_vpc_security_group_ingress_rule.internal["kubelet_a"]: Creation complete after 1s [id=sgr-015e727b8b893ab3c]
+module.files_bucket.aws_s3_bucket_ownership_controls.this: Creating...
+module.backups_bucket.aws_s3_bucket_public_access_block.this: Creation complete after 1s [id=dv-zangar-boranbai-5834-backups-758358555496]
+aws_s3_bucket_lifecycle_configuration.backups: Creating...
+module.backups_bucket.aws_s3_bucket_ownership_controls.this: Creation complete after 1s [id=dv-zangar-boranbai-5834-backups-758358555496]
+module.backups_bucket.aws_s3_bucket_policy.this: Creating...
+module.files_bucket.aws_s3_bucket_public_access_block.this: Creation complete after 2s [id=dv-zangar-boranbai-5834-files-758358555496]
+module.files_bucket.aws_s3_bucket_policy.this: Creating...
+module.files_bucket.aws_s3_bucket_ownership_controls.this: Creation complete after 1s [id=dv-zangar-boranbai-5834-files-758358555496]
+module.files_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Creation complete after 1s [id=dv-zangar-boranbai-5834-files-758358555496]
+module.backups_bucket.aws_s3_bucket_server_side_encryption_configuration.this: Creation complete after 2s [id=dv-zangar-boranbai-5834-backups-758358555496]
+module.backups_bucket.aws_s3_bucket_policy.this: Creation complete after 1s [id=dv-zangar-boranbai-5834-backups-758358555496]
+module.files_bucket.aws_s3_bucket_policy.this: Creation complete after 0s [id=dv-zangar-boranbai-5834-files-758358555496]
+module.backups_bucket.aws_s3_bucket_versioning.this: Creation complete after 3s [id=dv-zangar-boranbai-5834-backups-758358555496]
+module.files_bucket.aws_s3_bucket_versioning.this: Creation complete after 3s [id=dv-zangar-boranbai-5834-files-758358555496]
+aws_subnet.public: Still creating... [00m10s elapsed]
+aws_vpc_endpoint.s3: Creation complete after 9s [id=vpce-0e1b98e387de0654f]
+aws_subnet.public: Creation complete after 13s [id=subnet-03ed9ed405b22768a]
+aws_route_table_association.public: Creating...
+aws_route_table_association.public: Creation complete after 1s [id=rtbassoc-0e4dfca08759a2701]
+aws_instance.server: Creating...
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m10s elapsed]
+aws_instance.server: Still creating... [00m10s elapsed]
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m20s elapsed]
+aws_instance.server: Creation complete after 17s [id=i-024d7eff8aaf3381f]
+aws_route.private_nat: Creating...
+aws_eip.server: Creating...
+aws_route.private_nat: Creation complete after 2s [id=r-rtb-0dbecb57a9150aff51080289494]
+aws_instance.agent: Creating...
+aws_instance.db: Creating...
+aws_eip.server: Creation complete after 5s [id=eipalloc-0b40e248fb94a04a1]
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m30s elapsed]
+aws_instance.agent: Still creating... [00m10s elapsed]
+aws_instance.db: Still creating... [00m10s elapsed]
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m40s elapsed]
+aws_instance.agent: Creation complete after 16s [id=i-043343a20294aed29]
+aws_instance.db: Creation complete after 16s [id=i-09dd52e7b479e2fb0]
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m50s elapsed]
+aws_s3_bucket_lifecycle_configuration.backups: Creation complete after 59s [id=dv-zangar-boranbai-5834-backups-758358555496]
+Releasing state lock. This may take a few moments...
+Apply complete! Resources: 57 added, 0 changed, 0 destroyed.
+Outputs:
+app_log_group = "/dv-zangar-boranbai-5834/app"
+app_url = "http://107.21.225.84"
+backups_bucket = "dv-zangar-boranbai-5834-backups-758358555496"
+db_private_ip = "10.66.10.20"
+ecr_repository_url = "758358555496.dkr.ecr.us-east-1.amazonaws.com/dv-zangar-boranbai-5834/app"
+files_bucket = "dv-zangar-boranbai-5834-files-758358555496"
+instances = {
+  "agent" = "i-043343a20294aed29"
+  "db" = "i-09dd52e7b479e2fb0"
+  "server" = "i-024d7eff8aaf3381f"
+}
+secret_names = [
+  "dv-zangar-boranbai-5834/db",
+  "dv-zangar-boranbai-5834/app",
+]
+security_groups = {
+  "agent" = "sg-086226b5252831f82"
+  "db" = "sg-04232bfc7419c3da8"
+  "server" = "sg-063c06a9850591d78"
+}
+subnets = {
+  "private" = "10.66.10.0/24"
+  "public" = "10.66.0.0/24"
+}
+vpc_cidr = "10.66.0.0/16"
+vpc_id = "vpc-0a6a74126c4d17094"
+finished 2026-12-18 14:00:29Z
