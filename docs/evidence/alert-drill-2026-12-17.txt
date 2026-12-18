@@ -1,0 +1,24 @@
+=== traffic: 5 clients for 8 minutes
+started
+=== before: no active alerts
+=== 20:45:16Z stopping PostgreSQL on the database VM
+inactive
+20:46:12Z HighErrorRate=pending, DatabaseDown=pending, TargetDown=pending
+20:46:55Z HighErrorRate=pending, DatabaseDown=firing, TargetDown=pending
+=== 20:46:55Z starting PostgreSQL again
+active
+20:47:51Z HighErrorRate=pending, TargetDown=pending
+20:48:34Z HighErrorRate=firing, PodRestarting=firing
+20:49:18Z HighErrorRate=firing, PodRestarting=firing
+20:50:01Z HighErrorRate=firing, PodRestarting=firing
+20:50:44Z PodRestarting=firing
+20:51:28Z PodRestarting=firing
+20:52:11Z PodRestarting=firing
+20:52:54Z PodRestarting=firing
+20:53:37Z PodRestarting=firing
+20:54:20Z PodRestarting=firing
+20:55:03Z PodRestarting=firing
+20:55:46Z PodRestarting=firing
+{"ready":true,"checks":{"db":true,"storage":true}} -> HTTP 200
+
+[exited with code 0]
