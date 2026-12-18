@@ -7,7 +7,7 @@
 | Final commit / tag | FINAL_SHA (tag `final`, release `v1.0.0`) |
 | Track | AWS Learner Lab (us-east-1) |
 | Demo video | VIDEO_LINK |
-| Live URL (while the lab runs) | http://44.214.56.223 · Grafana: http://44.214.56.223/grafana |
+| Live URL (while the lab runs) | http://107.21.225.84 · Grafana: http://107.21.225.84/grafana (the address changed when I rebuilt the platform from zero, section 13; the screenshots and the video show the earlier address 44.214.56.223) |
 
 Evidence is a screenshot (`docs/screenshots`), command output (`docs/evidence`) or a link to a file,
 PR or pipeline run. Paths are relative to the repository.
@@ -218,7 +218,14 @@ Nodes use the lab instance role, administration is through SSM (no SSH). The sam
 
 - Terraform layout: [`infra/`](../infra) — `network.tf`, `security.tf`, `compute.tf`, `storage.tf` (buckets with lifecycle, ECR), `secrets.tf` (placeholders), `logging.tf`, `variables.tf`, `outputs.tf`, `userdata/`, `modules/lab_bucket`. Variables and outputs are documented in `infra/README.md`.
 - Clean plan after apply: `No changes. Your infrastructure matches the configuration.` (Fig. 14 and the final plan below).
-- Destroy + apply from zero: DESTROY_APPLY_SECTION
+- Destroy + apply from zero (Dec 18): `terraform destroy` removed all 57 resources in 4.5 minutes (13:53–13:58 UTC,
+  `docs/evidence/terraform-destroy.txt`); a check afterwards found no instances, VPC, secrets, buckets, ECR repository or log groups, only the state bucket
+  (`docs/evidence/after-destroy.txt`). `terraform apply` created the 57 resources again in 1.5 minutes
+  (`docs/evidence/terraform-apply.txt`). The rest is scripted, as in the README: `ops/init-secrets.sh`, wait for the database VM, `ops/bootstrap-cluster.sh`,
+  `ops/push-image.sh`, `ops/deploy.sh`, `ops/deploy-monitoring.sh`, `ops/deploy-logging.sh`. About 15 minutes after the apply started the app answered on the
+  new address with `/readyz` = 200, two replicas, `ExternalSecret` = `SecretSynced`, 10 Prometheus targets up, Grafana datasources OK
+  (`docs/evidence/ecr-images-after-reapply.txt`, `docs/evidence/logs-after-reapply.txt`), the roles proof passed again and
+  `terraform plan` reported **No changes** (`docs/evidence/clean-plan-after-reapply.txt`). The only manual step is registering the GitHub runner with a new token (`ops/register-runner.sh`).
 - State: remote, in the S3 bucket `dv-zangar-boranbai-5834-tfstate-758358555496` (versioned, outside git; `infra/backend.hcl` and `*.tfstate` are git-ignored).
 
 ![Fig. 13: terraform output](screenshots/13-tf-output.jpg)
@@ -238,8 +245,8 @@ Nodes use the lab instance role, administration is through SSM (no SSH). The sam
 ## 15. Cost and teardown
 
 - Monthly estimate: about 104 USD if everything runs 24/7 (3 × t3.medium, 90 GB gp3, one public IPv4, secrets, logs); no NAT Gateway and no load balancer. Calculator: https://calculator.aws/#/estimate?id=5b4b6a665e45b404058dd10b4667cfc7a5d05c15 (Fig. 68, [`docs/cost.md`](cost.md)).
-- Used so far: about 5 of 50 USD of the lab credit before the final teardown.
-- What I destroyed and when: TEARDOWN_SECTION
+- Used so far: about 6 of 50 USD of the lab credit.
+- What I destroyed and when: on Dec 18 at 13:53 UTC I ran `terraform destroy` (57 resources destroyed, see section 13 and `docs/evidence/terraform-destroy.txt`) and rebuilt everything to prove reproducibility. The rebuilt platform runs for the defence (Dec 19) and is destroyed afterwards with the same command; the output of that final destroy is added to `docs/evidence/` and to the repository after the defence.
 
 ![Fig. 68: Pricing Calculator estimate](screenshots/68-cost-calculator.jpg)
 

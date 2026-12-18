@@ -1,0 +1,7 @@
+instances:
+vpcs:
+secrets:
+buckets:
+dv-zangar-boranbai-5834-tfstate-758358555496
+ecr:
+log groups:

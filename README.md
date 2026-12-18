@@ -4,7 +4,7 @@ CSS4003 DevOps 2 final project by Zangar Boranbai (s23067958): a library catalog
 (FastAPI) and the platform that runs it in production on AWS (Learner Lab). Built from the
 [course template](https://github.com/weeebdev-edu/css4003-final-project).
 
-Demo video (3–5 min): **VIDEO_LINK** · Live URL while the lab runs: `http://44.214.56.223`
+Demo video (3–5 min): **VIDEO_LINK** · Live URL while the lab runs: `http://107.21.225.84`
 (Grafana at `/grafana`) · Report: `docs/report.pdf`
 
 Each item is a book: `title`, `author`, `description`, and an optional attachment.
