@@ -4,9 +4,9 @@
 |---|---|
 | Student | Zangar Boranbai, s23067958 |
 | Repository | https://github.com/yxngstxr/dv-zangar-boranbai-5834-campus-platform |
-| Final commit / tag | FINAL_SHA (tag `final`, release `v1.0.0`) |
+| Final commit / tag | tag `final` = release `v1.0.0` (https://github.com/yxngstxr/dv-zangar-boranbai-5834-campus-platform/releases/tag/v1.0.0) |
 | Track | AWS Learner Lab (us-east-1) |
-| Demo video | VIDEO_LINK |
+| Demo video | https://www.youtube.com/watch?v=JoWAZMZ2Abc |
 | Live URL | none: the platform was destroyed after the final checks (section 15). The video and the screenshots show it running (address 44.214.56.223 before the rebuild in section 13). |
 
 Evidence is a screenshot (`docs/screenshots`), command output (`docs/evidence`) or a link to a file,
