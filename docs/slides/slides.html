@@ -66,9 +66,9 @@ img { max-width: 100%; border: 1px solid #ccc; }
 <div class="cols"><div><ul><li>Prometheus: app, nodes, containers, database exporters</li><li>Grafana RED dashboard (JSON in repo)</li><li>6 alerts, including 5xx &gt; 1 % and p95 &gt; 800 ms</li><li><b>Fired on purpose</b>: stopped PostgreSQL → <i>DatabaseDown</i> in 1.5 min, <i>HighErrorRate</i>, then resolved</li><li>Fluent Bit → CloudWatch Logs, 7 days; one <code>request_id</code> is found with Logs Insights</li></ul></div>
 <div><img src="../screenshots/56-grafana-24h-top.jpg"></div></div><div class="num">8</div></div>
 
-<div class="s"><h1>Live demo</h1>
-<ul><li>App: http://107.21.225.84 · <code>/info</code> shows version and git SHA</li><li>Actions: deploy, release with approval, rollback</li><li>Grafana dashboard · CloudWatch query by request_id</li><li>Roles: app_ro cannot write, app_rw cannot drop</li></ul>
-<p style="margin-top:30px">Backup: demo video (YouTube) in the README.</p><div class="num">9</div></div>
+<div class="s"><h1>Demo and evidence</h1>
+<ul><li><b>Demo video</b> (YouTube, link in the README): the app, pipeline runs, Grafana dashboard, a log query by request_id, role privileges</li><li><b>Report</b>: 16 sections, a screenshot or command output for every requirement</li><li><b>Repository</b>: <code>docs/evidence</code> holds the raw outputs: destroy, apply, alert drill, cluster state</li><li>The platform is <b>destroyed</b> (57 resources) and can be rebuilt from the README in ~15 minutes</li></ul>
+<p style="margin-top:30px">Terraform: <i>destroy 4.8 min · apply 1.5 min · scripted deploy ~13 min</i></p><div class="num">9</div></div>
 
 <div class="s"><h1>Decisions, limits and next steps</h1>
 <div class="cols"><div><h2>Decisions (7 ADRs)</h2><ul><li>k3s on VMs, database on its own VM</li><li>Self-hosted runner instead of OIDC (lab limit)</li><li>ESO for secrets, NAT on the server</li></ul></div>
