@@ -4,6 +4,16 @@ Versions follow [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-18
+
+### Added
+- Final report (`docs/report.pdf`) with evidence for every area, screenshots and command outputs in `docs/evidence`.
+- ADR 0007: NAT on the k3s server instead of a NAT Gateway.
+- Proof that the platform is reproducible: `terraform destroy` and `apply` from zero, then scripted deploy.
+
+### Changed
+- README: variant table, architecture diagram, deploy from zero, rollback, troubleshooting, demo video.
+
 ## [0.3.0] - 2026-12-18
 
 ### Added
