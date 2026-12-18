@@ -6,7 +6,7 @@
 | Repository | https://github.com/yxngstxr/dv-zangar-boranbai-5834-campus-platform |
 | Final commit / tag | FINAL_SHA (tag `final`, release `v1.0.0`) |
 | Track | AWS Learner Lab (us-east-1) |
-| Demo video | VIDEO_LINK |
+| Demo video | https://www.youtube.com/watch?v=JoWAZMZ2Abc |
 | Live URL (while the lab runs) | http://107.21.225.84 · Grafana: http://107.21.225.84/grafana (the address changed when I rebuilt the platform from zero, section 13; the screenshots and the video show the earlier address 44.214.56.223) |
 
 Evidence is a screenshot (`docs/screenshots`), command output (`docs/evidence`) or a link to a file,
